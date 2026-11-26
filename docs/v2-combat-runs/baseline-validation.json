@@ -1,0 +1,10 @@
+{
+  "original": {
+    "returncode": 0,
+    "report": "Validating original  (contract 1.0.0-draft)\n\n ! Repository size: not a git repository; measuring all files (excluding .venv)\n \u2713 Repository size (tracked files): 610.9 KB of 1.0 GB\n \u2713 requirements.txt: no extra packages\n \u2713 DoomAgent interface: __init__, reset, act\n \u2713 CPU limit: agent pinned to 1 CPU (core 15), like the evaluation sandbox\n \u2713 Initialization: 1.1s (limit 60s) on device 'cpu'\n \u2713 Episode on 'two_rooms.wad:MAP01': 525 steps, tick cap, agent time 1.3s of 21.0s budget, 2.1s wall-clock\n \u2713 Step latency 'two_rooms.wad:MAP01': first 34 ms, p50 2.4 ms, p99 4.1 ms, max 34 ms\n \u2713 Peak RAM: 244 MB resident (limit 8192 MB, including files written to /tmp)\n\nPASSED with 1 warning(s).\n"
+  },
+  "imitation-v1": {
+    "returncode": 0,
+    "report": "Validating imitation-v1  (contract 1.0.0-draft)\n\n ! Repository size: not a git repository; measuring all files (excluding .venv)\n \u2713 Repository size (tracked files): 804.7 KB of 1.0 GB\n \u2713 requirements.txt: no extra packages\n \u2713 DoomAgent interface: __init__, reset, act\n \u2713 CPU limit: agent pinned to 1 CPU (core 15), like the evaluation sandbox\n \u2713 Initialization: 1.3s (limit 60s) on device 'cpu'\n \u2713 Episode on 'two_rooms.wad:MAP01': 525 steps, tick cap, agent time 1.6s of 21.0s budget, 2.4s wall-clock\n \u2713 Step latency 'two_rooms.wad:MAP01': first 4 ms, p50 2.9 ms, p99 5.1 ms, max 7 ms\n \u2713 Peak RAM: 245 MB resident (limit 8192 MB, including files written to /tmp)\n\nPASSED with 1 warning(s).\n"
+  }
+}

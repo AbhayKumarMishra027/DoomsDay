@@ -1,0 +1,53 @@
+{
+  "visual": null,
+  "aux": 0.1,
+  "seed": 323,
+  "train_decisions": 13991,
+  "dev_decisions": 1551,
+  "extra_demos": "runs/v2-combat/dagger-v2/aggregate-2.npz",
+  "init_weights": "runs/v2-combat/dagger-v2/round-1.pt",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2697851874611594,
+      "dev_loss": 0.2042845361507856,
+      "seconds": 1.8267639110000005
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.23823086660016668,
+      "dev_loss": 0.19789023181566825,
+      "seconds": 3.2379810319999933
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2253968902609565,
+      "dev_loss": 0.19213623610826638,
+      "seconds": 4.5589167910000015
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.21387045993046327,
+      "dev_loss": 0.18967843055725098,
+      "seconds": 6.361766017999997
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.20526134954257444,
+      "dev_loss": 0.19387570940531218,
+      "seconds": 7.869209829999988
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.19858543290333314,
+      "dev_loss": 0.1927205679508356,
+      "seconds": 8.970444798999992
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.18994786509058692,
+      "dev_loss": 0.19041603402449533,
+      "seconds": 9.953774267
+    }
+  ]
+}

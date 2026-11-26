@@ -1,0 +1,36 @@
+{
+  "selected": "combined40",
+  "best_experiment": "combined40",
+  "development": {
+    "original": {
+      "eligible": false,
+      "minimum_profile_gain": 1.5283333333333315,
+      "minimum_public_profile_gain": -1.2483333333333344
+    },
+    "imitation-v1": {
+      "eligible": false,
+      "minimum_profile_gain": 0.0,
+      "minimum_public_profile_gain": 0.0
+    },
+    "dagger": {
+      "eligible": true,
+      "minimum_profile_gain": 26.746136363636364,
+      "minimum_public_profile_gain": 10.0
+    },
+    "combat": {
+      "eligible": true,
+      "minimum_profile_gain": 10.754545454545454,
+      "minimum_public_profile_gain": 6.300000000000001
+    },
+    "combined20": {
+      "eligible": true,
+      "minimum_profile_gain": 5.461363636363635,
+      "minimum_public_profile_gain": 0.9499999999999997
+    },
+    "combined40": {
+      "eligible": true,
+      "minimum_profile_gain": 29.681590909090907,
+      "minimum_public_profile_gain": 7.7
+    }
+  }
+}

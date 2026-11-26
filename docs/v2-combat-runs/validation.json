@@ -1,0 +1,18 @@
+{
+  "dagger": {
+    "returncode": 0,
+    "report": "Validating dagger  (contract 1.0.0-draft)\n\n ! Repository size: not a git repository; measuring all files (excluding .venv)\n \u2713 Repository size (tracked files): 201.6 KB of 1.0 GB\n \u2713 requirements.txt: no extra packages\n \u2713 DoomAgent interface: __init__, reset, act\n \u2713 CPU limit: agent pinned to 1 CPU (core 15), like the evaluation sandbox\n \u2713 Initialization: 1.5s (limit 60s) on device 'cpu'\n \u2713 Episode on 'two_rooms.wad:MAP01': 399 steps, exit reached, agent time 0.8s of 21.0s budget, 1.3s wall-clock\n \u2713 Step latency 'two_rooms.wad:MAP01': first 6 ms, p50 1.8 ms, p99 4.3 ms, max 6 ms\n \u2713 Peak RAM: 243 MB resident (limit 8192 MB, including files written to /tmp)\n\nPASSED with 1 warning(s).\n"
+  },
+  "combat": {
+    "returncode": 0,
+    "report": "Validating combat  (contract 1.0.0-draft)\n\n ! Repository size: not a git repository; measuring all files (excluding .venv)\n \u2713 Repository size (tracked files): 201.6 KB of 1.0 GB\n \u2713 requirements.txt: no extra packages\n \u2713 DoomAgent interface: __init__, reset, act\n \u2713 CPU limit: agent pinned to 1 CPU (core 15), like the evaluation sandbox\n \u2713 Initialization: 1.3s (limit 60s) on device 'cpu'\n \u2713 Episode on 'two_rooms.wad:MAP01': 525 steps, tick cap, agent time 0.9s of 21.0s budget, 1.6s wall-clock\n \u2713 Step latency 'two_rooms.wad:MAP01': first 3 ms, p50 1.7 ms, p99 2.4 ms, max 3 ms\n \u2713 Peak RAM: 243 MB resident (limit 8192 MB, including files written to /tmp)\n\nPASSED with 1 warning(s).\n"
+  },
+  "combined20": {
+    "returncode": 0,
+    "report": "Validating combined20  (contract 1.0.0-draft)\n\n ! Repository size: not a git repository; measuring all files (excluding .venv)\n \u2713 Repository size (tracked files): 1.2 MB of 1.0 GB\n \u2713 requirements.txt: no extra packages\n \u2713 DoomAgent interface: __init__, reset, act\n \u2713 CPU limit: agent pinned to 1 CPU (core 15), like the evaluation sandbox\n \u2713 Initialization: 1.4s (limit 60s) on device 'cpu'\n \u2713 Episode on 'two_rooms.wad:MAP01': 525 steps, tick cap, agent time 2.4s of 21.0s budget, 3.2s wall-clock\n \u2713 Step latency 'two_rooms.wad:MAP01': first 5 ms, p50 4.2 ms, p99 8.8 ms, max 17 ms\n \u2713 Peak RAM: 246 MB resident (limit 8192 MB, including files written to /tmp)\n\nPASSED with 1 warning(s).\n"
+  },
+  "combined40": {
+    "returncode": 0,
+    "report": "Validating combined40  (contract 1.0.0-draft)\n\n ! Repository size: not a git repository; measuring all files (excluding .venv)\n \u2713 Repository size (tracked files): 1.2 MB of 1.0 GB\n \u2713 requirements.txt: no extra packages\n \u2713 DoomAgent interface: __init__, reset, act\n \u2713 CPU limit: agent pinned to 1 CPU (core 15), like the evaluation sandbox\n \u2713 Initialization: 1.8s (limit 60s) on device 'cpu'\n \u2713 Episode on 'two_rooms.wad:MAP01': 525 steps, tick cap, agent time 2.4s of 21.0s budget, 3.3s wall-clock\n \u2713 Step latency 'two_rooms.wad:MAP01': first 10 ms, p50 4.4 ms, p99 8.9 ms, max 12 ms\n \u2713 Peak RAM: 246 MB resident (limit 8192 MB, including files written to /tmp)\n\nPASSED with 1 warning(s).\n"
+  }
+}

@@ -1,0 +1,2440 @@
+{
+  "split": "test",
+  "seeds": [
+    487,
+    809
+  ],
+  "profiles": {
+    "completion": [
+      100,
+      10,
+      12,
+      4,
+      12,
+      3,
+      3,
+      5
+    ],
+    "progression": [
+      100,
+      24,
+      26,
+      10,
+      16,
+      4,
+      6,
+      8
+    ],
+    "combat_exploration": [
+      100,
+      12,
+      16,
+      6,
+      35,
+      9,
+      12,
+      12
+    ]
+  },
+  "models": {
+    "combat": {
+      "summary": {
+        "exit": 0.0,
+        "survival": 0.6666666666666666,
+        "keys": 0.1111111111111111,
+        "doors": 0.05555555555555555,
+        "unlocks": 0.0,
+        "coverage": 28.27777777777778,
+        "kills": 2.8333333333333335,
+        "damage": 67.66666666666667,
+        "ticks": 1919.2222222222222,
+        "health": 45.44444444444444,
+        "mean_ms": 1.8219431949198979,
+        "doors_traversed": 0.05555555555555555,
+        "score": {
+          "completion": 11.224999999999998,
+          "progression": 15.055555555555555,
+          "combat_exploration": 31.52361111111111
+        },
+        "episodes": 18,
+        "coverage_128": 11.444444444444445
+      },
+      "tasks": {
+        "corridor-combat": {
+          "exit": 0.0,
+          "survival": 1.0,
+          "keys": 0.0,
+          "doors": 0.0,
+          "unlocks": 0.0,
+          "coverage": 29.0,
+          "kills": 4.0,
+          "damage": 37.5,
+          "ticks": 1601.0,
+          "health": 78.0,
+          "mean_ms": 1.6632470337506788,
+          "doors_traversed": 0.0,
+          "score": {
+            "completion": 15.924999999999997,
+            "progression": 20.733333333333334,
+            "combat_exploration": 48.416666666666664
+          },
+          "episodes": 2,
+          "coverage_128": 10.5
+        },
+        "island-ambush": {
+          "exit": 0.0,
+          "survival": 0.0,
+          "keys": 0.0,
+          "doors": 0.0,
+          "unlocks": 0.0,
+          "coverage": 18.5,
+          "kills": 2.0,
+          "damage": 132.0,
+          "ticks": 690.5,
+          "health": -9.5,
+          "mean_ms": 1.7091360297834468,
+          "doors_traversed": 0.0,
+          "score": {
+            "completion": 0.10000000000000009,
+            "progression": -3.626666666666666,
+            "combat_exploration": 0.9516666666666689
+          },
+          "episodes": 2,
+          "coverage_128": 6.0
+        },
+        "combat-door": {
+          "exit": 0.0,
+          "survival": 1.0,
+          "keys": 0.0,
+          "doors": 0.5,
+          "unlocks": 0.0,
+          "coverage": 36.5,
+          "kills": 2.5,
+          "damage": 34.5,
+          "ticks": 1601.0,
+          "health": 98.0,
+          "mean_ms": 1.7041593475005357,
+          "doors_traversed": 0.5,
+          "score": {
+            "completion": 15.075000000000001,
+            "progression": 21.973333333333333,
+            "combat_exploration": 42.65166666666667
+          },
+          "episodes": 2,
+          "coverage_128": 14.0
+        },
+        "combat-key": {
+          "exit": 0.0,
+          "survival": 1.0,
+          "keys": 1.0,
+          "doors": 0.0,
+          "unlocks": 0.0,
+          "coverage": 30.5,
+          "kills": 3.0,
+          "damage": 28.5,
+          "ticks": 1601.0,
+          "health": 89.0,
+          "mean_ms": 1.7061712600005308,
+          "doors_traversed": 0.0,
+          "score": {
+            "completion": 23.674999999999997,
+            "progression": 41.85333333333333,
+            "combat_exploration": 53.37166666666667
+          },
+          "episodes": 2,
+          "coverage_128": 11.5
+        },
+        "combat-switch": {
+          "exit": 0.0,
+          "survival": 1.0,
+          "keys": 0.0,
+          "doors": 0.0,
+          "unlocks": 0.0,
+          "coverage": 20.5,
+          "kills": 1.0,
+          "damage": 72.0,
+          "ticks": 1601.0,
+          "health": 58.0,
+          "mean_ms": 1.7365423800002588,
+          "doors_traversed": 0.0,
+          "score": {
+            "completion": 3.5,
+            "progression": 3.706666666666667,
+            "combat_exploration": 12.318333333333335
+          },
+          "episodes": 2,
+          "coverage_128": 6.5
+        },
+        "public": {
+          "exit": 0.0,
+          "survival": 0.5,
+          "keys": 0.0,
+          "doors": 0.0,
+          "unlocks": 0.0,
+          "coverage": 29.875,
+          "kills": 3.25,
+          "damage": 76.125,
+          "ticks": 2544.625,
+          "health": 23.875,
+          "mean_ms": 1.9695581758109075,
+          "doors_traversed": 0.0,
+          "score": {
+            "completion": 10.41875,
+            "progression": 11.876666666666669,
+            "combat_exploration": 31.54208333333333
+          },
+          "episodes": 8,
+          "coverage_128": 13.625
+        }
+      },
+      "temperature": 0.55,
+      "seconds": 91.23717032400003,
+      "rows": [
+        {
+          "map": "MAP01",
+          "wad": "v2-test-351000-corridor-combat.wad",
+          "seed": 487,
+          "exit": 0,
+          "survival": 1,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 4,
+          "damage": 27.0,
+          "coverage": 27,
+          "health": 79.0,
+          "ticks": 1601,
+          "reward": -2.684999999999974,
+          "stuck": 0.0,
+          "proxy": 21.18,
+          "decisions": 400,
+          "counters": {
+            "TURN_LEFT": 88,
+            "use_edges": 0,
+            "near_door": 0,
+            "near_door_use": 0,
+            "door_approaches": 0,
+            "use_without_door": 0,
+            "enemy_visible": 54,
+            "enemy_centered": 27,
+            "attack_with_enemy": 26,
+            "attack_centered": 20,
+            "attack_no_enemy": 0,
+            "combat_move": 37,
+            "turn_without_move": 150,
+            "revisited_entries": 74,
+            "cell_entries": 100,
+            "ammo_spent_observed": 10,
+            "ammo_spent_without_enemy": 0,
+            "TURN_RIGHT": 176,
+            "MOVE_RIGHT": 18,
+            "MOVE_LEFT": 18,
+            "ATTACK": 26,
+            "MOVE_BACKWARD": 1,
+            "MOVE_FORWARD": 198
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.4994404429703618,
+            "MOVE_BACKWARD": 0.0012435825584257542,
+            "MOVE_LEFT": 0.04455941500266172,
+            "MOVE_RIGHT": 0.040870731839506604,
+            "TURN_LEFT": 0.21614070510186337,
+            "TURN_RIGHT": 0.4363802249319004,
+            "ATTACK": 0.06058311897081394,
+            "USE": 1.1993504451432019e-05,
+            "SELECT_NEXT_WEAPON": 7.309490536223943e-08
+          },
+          "most_visited": [
+            [
+              [
+                0,
+                0
+              ],
+              31
+            ],
+            [
+              [
+                -1,
+                -9
+              ],
+              28
+            ],
+            [
+              [
+                -2,
+                1
+              ],
+              26
+            ],
+            [
+              [
+                -3,
+                -1
+              ],
+              25
+            ],
+            [
+              [
+                -3,
+                -2
+              ],
+              25
+            ]
+          ],
+          "geometry": {
+            "sectors": 8,
+            "doors": 0,
+            "visited": 7,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 68,
+            "immediate_returns": 8,
+            "progress_within_window": 33,
+            "no_progress_within_window": 35,
+            "longest_no_progress": 175,
+            "horizon": 32
+          },
+          "mean_ms": 1.6623296399998821,
+          "p95_ms": 2.518158049980457,
+          "max_ms": 4.769322000015563,
+          "initial_cell": [
+            -2,
+            -2
+          ],
+          "task": "corridor-combat",
+          "tier": 1,
+          "layout_seed": 351000,
+          "tick_cap": 1600,
+          "coverage_128": 10,
+          "doors_traversed": 0,
+          "elapsed_tics": 1600,
+          "scores": {
+            "completion": 16.049999999999997,
+            "progression": 21.04,
+            "combat_exploration": 48.51
+          }
+        },
+        {
+          "map": "MAP01",
+          "wad": "v2-test-351000-corridor-combat.wad",
+          "seed": 809,
+          "exit": 0,
+          "survival": 1,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 4,
+          "damage": 48.0,
+          "coverage": 31,
+          "health": 77.0,
+          "ticks": 1601,
+          "reward": -3.187999999999974,
+          "stuck": 0.01702127659574468,
+          "proxy": 21.52,
+          "decisions": 400,
+          "counters": {
+            "TURN_LEFT": 97,
+            "use_edges": 0,
+            "near_door": 0,
+            "near_door_use": 0,
+            "door_approaches": 0,
+            "use_without_door": 0,
+            "enemy_visible": 75,
+            "enemy_centered": 37,
+            "attack_with_enemy": 40,
+            "attack_centered": 31,
+            "attack_no_enemy": 0,
+            "combat_move": 57,
+            "turn_without_move": 143,
+            "revisited_entries": 65,
+            "cell_entries": 95,
+            "ammo_spent_observed": 16,
+            "ammo_spent_without_enemy": 1,
+            "TURN_RIGHT": 166,
+            "MOVE_RIGHT": 22,
+            "MOVE_LEFT": 35,
+            "ATTACK": 40,
+            "MOVE_FORWARD": 178
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.4429216213473539,
+            "MOVE_BACKWARD": 2.7494862687521606e-05,
+            "MOVE_LEFT": 0.0862083355231949,
+            "MOVE_RIGHT": 0.0567885456159836,
+            "TURN_LEFT": 0.23946432293754796,
+            "TURN_RIGHT": 0.41170267503071145,
+            "ATTACK": 0.1022914182739657,
+            "USE": 7.096060120614921e-05,
+            "SELECT_NEXT_WEAPON": 5.167652074779222e-07
+          },
+          "most_visited": [
+            [
+              [
+                -2,
+                -1
+              ],
+              65
+            ],
+            [
+              [
+                -2,
+                0
+              ],
+              34
+            ],
+            [
+              [
+                -1,
+                -2
+              ],
+              26
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              23
+            ],
+            [
+              [
+                -1,
+                0
+              ],
+              22
+            ]
+          ],
+          "geometry": {
+            "sectors": 8,
+            "doors": 0,
+            "visited": 7,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 57,
+            "immediate_returns": 9,
+            "progress_within_window": 21,
+            "no_progress_within_window": 36,
+            "longest_no_progress": 175,
+            "horizon": 32
+          },
+          "mean_ms": 1.6641644275014755,
+          "p95_ms": 2.490712200022926,
+          "max_ms": 4.271293999977388,
+          "initial_cell": [
+            -2,
+            -2
+          ],
+          "task": "corridor-combat",
+          "tier": 1,
+          "layout_seed": 351000,
+          "tick_cap": 1600,
+          "coverage_128": 11,
+          "doors_traversed": 0,
+          "elapsed_tics": 1600,
+          "scores": {
+            "completion": 15.799999999999999,
+            "progression": 20.426666666666666,
+            "combat_exploration": 48.32333333333333
+          }
+        },
+        {
+          "map": "MAP01",
+          "wad": "v2-test-351001-island-ambush.wad",
+          "seed": 487,
+          "exit": 0,
+          "survival": 0,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 3,
+          "damage": 145.0,
+          "coverage": 19,
+          "health": -10.0,
+          "ticks": 894,
+          "reward": -5.868000000000003,
+          "stuck": 0.0821256038647343,
+          "proxy": -2.099999999999998,
+          "decisions": 224,
+          "counters": {
+            "TURN_LEFT": 67,
+            "use_edges": 0,
+            "near_door": 0,
+            "near_door_use": 0,
+            "door_approaches": 0,
+            "use_without_door": 0,
+            "enemy_visible": 219,
+            "enemy_centered": 131,
+            "attack_with_enemy": 112,
+            "attack_centered": 88,
+            "attack_no_enemy": 0,
+            "combat_move": 206,
+            "turn_without_move": 7,
+            "revisited_entries": 23,
+            "cell_entries": 41,
+            "ammo_spent_observed": 45,
+            "ammo_spent_without_enemy": 0,
+            "MOVE_FORWARD": 2,
+            "MOVE_RIGHT": 92,
+            "MOVE_LEFT": 114,
+            "ATTACK": 112,
+            "TURN_RIGHT": 56,
+            "MOVE_BACKWARD": 1
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.006502693874430498,
+            "MOVE_BACKWARD": 0.0025327269096275767,
+            "MOVE_LEFT": 0.5314404730871602,
+            "MOVE_RIGHT": 0.38775000698342177,
+            "TURN_LEFT": 0.30060293711819724,
+            "TURN_RIGHT": 0.25548200833181445,
+            "ATTACK": 0.5014265753783305,
+            "USE": 0.00012490720726686334,
+            "SELECT_NEXT_WEAPON": 2.4240224848371124e-07
+          },
+          "most_visited": [
+            [
+              [
+                -1,
+                7
+              ],
+              70
+            ],
+            [
+              [
+                -3,
+                0
+              ],
+              29
+            ],
+            [
+              [
+                -4,
+                1
+              ],
+              22
+            ],
+            [
+              [
+                -2,
+                7
+              ],
+              20
+            ],
+            [
+              [
+                -4,
+                0
+              ],
+              16
+            ]
+          ],
+          "geometry": {
+            "sectors": 11,
+            "doors": 0,
+            "visited": 6,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 18,
+            "immediate_returns": 15,
+            "progress_within_window": 11,
+            "no_progress_within_window": 7,
+            "longest_no_progress": 91,
+            "horizon": 32
+          },
+          "mean_ms": 1.811027026785388,
+          "p95_ms": 3.071824450046278,
+          "max_ms": 4.647410000018226,
+          "initial_cell": [
+            -1,
+            1
+          ],
+          "task": "island-ambush",
+          "tier": 2,
+          "layout_seed": 351001,
+          "tick_cap": 1600,
+          "coverage_128": 6,
+          "doors_traversed": 0,
+          "elapsed_tics": 893,
+          "scores": {
+            "completion": 2.5500000000000007,
+            "progression": -0.5333333333333332,
+            "combat_exploration": 8.683333333333337
+          }
+        },
+        {
+          "map": "MAP01",
+          "wad": "v2-test-351001-island-ambush.wad",
+          "seed": 809,
+          "exit": 0,
+          "survival": 0,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 1,
+          "damage": 119.0,
+          "coverage": 18,
+          "health": -9.0,
+          "ticks": 487,
+          "reward": -4.875000000000001,
+          "stuck": 0.037383177570093455,
+          "proxy": -6.94,
+          "decisions": 122,
+          "counters": {
+            "TURN_LEFT": 49,
+            "use_edges": 0,
+            "near_door": 0,
+            "near_door_use": 0,
+            "door_approaches": 0,
+            "use_without_door": 0,
+            "enemy_visible": 106,
+            "enemy_centered": 65,
+            "attack_with_enemy": 39,
+            "attack_centered": 32,
+            "attack_no_enemy": 0,
+            "combat_move": 102,
+            "turn_without_move": 13,
+            "revisited_entries": 6,
+            "cell_entries": 23,
+            "ammo_spent_observed": 17,
+            "ammo_spent_without_enemy": 0,
+            "MOVE_FORWARD": 5,
+            "TURN_RIGHT": 41,
+            "MOVE_LEFT": 56,
+            "MOVE_RIGHT": 46,
+            "ATTACK": 39,
+            "MOVE_BACKWARD": 1
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.03177057060273826,
+            "MOVE_BACKWARD": 0.007104258423303651,
+            "MOVE_LEFT": 0.4599570636341424,
+            "MOVE_RIGHT": 0.3768887028847757,
+            "TURN_LEFT": 0.40428388276880123,
+            "TURN_RIGHT": 0.33501895290472666,
+            "ATTACK": 0.33593251228202714,
+            "USE": 8.839197085649406e-05,
+            "SELECT_NEXT_WEAPON": 7.915249742072568e-08
+          },
+          "most_visited": [
+            [
+              [
+                -4,
+                2
+              ],
+              38
+            ],
+            [
+              [
+                -3,
+                0
+              ],
+              14
+            ],
+            [
+              [
+                -1,
+                7
+              ],
+              13
+            ],
+            [
+              [
+                -4,
+                1
+              ],
+              11
+            ],
+            [
+              [
+                -1,
+                6
+              ],
+              10
+            ]
+          ],
+          "geometry": {
+            "sectors": 11,
+            "doors": 0,
+            "visited": 6,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 4,
+            "immediate_returns": 4,
+            "progress_within_window": 3,
+            "no_progress_within_window": 1,
+            "longest_no_progress": 45,
+            "horizon": 32
+          },
+          "mean_ms": 1.6072450327815055,
+          "p95_ms": 2.3244001000421117,
+          "max_ms": 6.218574000001809,
+          "initial_cell": [
+            -1,
+            1
+          ],
+          "task": "island-ambush",
+          "tier": 2,
+          "layout_seed": 351001,
+          "tick_cap": 1600,
+          "coverage_128": 6,
+          "doors_traversed": 0,
+          "elapsed_tics": 486,
+          "scores": {
+            "completion": -2.3500000000000005,
+            "progression": -6.719999999999999,
+            "combat_exploration": -6.779999999999999
+          }
+        },
+        {
+          "map": "MAP01",
+          "wad": "v2-test-351002-combat-door.wad",
+          "seed": 487,
+          "exit": 0,
+          "survival": 1,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 2,
+          "damage": 30.0,
+          "coverage": 35,
+          "health": 100.0,
+          "ticks": 1601,
+          "reward": -4.067999999999974,
+          "stuck": 0.008403361344537815,
+          "proxy": 18.2,
+          "decisions": 400,
+          "counters": {
+            "MOVE_RIGHT": 25,
+            "TURN_RIGHT": 168,
+            "use_edges": 0,
+            "near_door": 64,
+            "near_door_use": 0,
+            "door_approaches": 7,
+            "use_without_door": 0,
+            "enemy_visible": 40,
+            "enemy_centered": 13,
+            "attack_with_enemy": 12,
+            "attack_centered": 11,
+            "attack_no_enemy": 0,
+            "combat_move": 39,
+            "turn_without_move": 125,
+            "revisited_entries": 58,
+            "cell_entries": 92,
+            "ammo_spent_observed": 6,
+            "ammo_spent_without_enemy": 0,
+            "MOVE_LEFT": 14,
+            "ATTACK": 12,
+            "TURN_LEFT": 89,
+            "MOVE_FORWARD": 199
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.4988962868062839,
+            "MOVE_BACKWARD": 7.496526191707361e-05,
+            "MOVE_LEFT": 0.042147995730632014,
+            "MOVE_RIGHT": 0.05227932523293449,
+            "TURN_LEFT": 0.2374582645943486,
+            "TURN_RIGHT": 0.391892477033364,
+            "ATTACK": 0.027470363698897073,
+            "USE": 0.0014509995278141462,
+            "SELECT_NEXT_WEAPON": 7.516921488286428e-07
+          },
+          "most_visited": [
+            [
+              [
+                -3,
+                0
+              ],
+              30
+            ],
+            [
+              [
+                -3,
+                -5
+              ],
+              29
+            ],
+            [
+              [
+                -4,
+                0
+              ],
+              26
+            ],
+            [
+              [
+                -3,
+                -3
+              ],
+              25
+            ],
+            [
+              [
+                -3,
+                -2
+              ],
+              25
+            ]
+          ],
+          "geometry": {
+            "sectors": 10,
+            "doors": 1,
+            "visited": 8,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 47,
+            "immediate_returns": 5,
+            "progress_within_window": 34,
+            "no_progress_within_window": 13,
+            "longest_no_progress": 83,
+            "horizon": 32
+          },
+          "mean_ms": 1.4285343949994456,
+          "p95_ms": 2.11707310000122,
+          "max_ms": 4.563905999987128,
+          "initial_cell": [
+            -2,
+            -1
+          ],
+          "task": "combat-door",
+          "tier": 3,
+          "layout_seed": 351002,
+          "tick_cap": 1600,
+          "coverage_128": 13,
+          "doors_traversed": 0,
+          "elapsed_tics": 1600,
+          "scores": {
+            "completion": 11.5,
+            "progression": 14.933333333333335,
+            "combat_exploration": 34.81666666666667
+          }
+        },
+        {
+          "map": "MAP01",
+          "wad": "v2-test-351002-combat-door.wad",
+          "seed": 809,
+          "exit": 0,
+          "survival": 1,
+          "keys": 0,
+          "doors": 1,
+          "unlocks": 0,
+          "kills": 3,
+          "damage": 39.0,
+          "coverage": 38,
+          "health": 96.0,
+          "ticks": 1601,
+          "reward": -3.0249999999999737,
+          "stuck": 0.008849557522123894,
+          "proxy": 25.860000000000003,
+          "decisions": 400,
+          "counters": {
+            "MOVE_RIGHT": 39,
+            "TURN_RIGHT": 133,
+            "use_edges": 1,
+            "near_door": 47,
+            "near_door_use": 1,
+            "door_approaches": 5,
+            "use_without_door": 0,
+            "enemy_visible": 87,
+            "enemy_centered": 27,
+            "attack_with_enemy": 29,
+            "attack_centered": 22,
+            "attack_no_enemy": 0,
+            "combat_move": 71,
+            "turn_without_move": 142,
+            "revisited_entries": 54,
+            "cell_entries": 91,
+            "ammo_spent_observed": 15,
+            "ammo_spent_without_enemy": 0,
+            "MOVE_LEFT": 32,
+            "ATTACK": 29,
+            "TURN_LEFT": 144,
+            "MOVE_FORWARD": 155,
+            "USE": 1,
+            "door_use_successes": 1
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.4021679189743642,
+            "MOVE_BACKWARD": 9.609918816280164e-05,
+            "MOVE_LEFT": 0.08132215794831266,
+            "MOVE_RIGHT": 0.09480575016999306,
+            "TURN_LEFT": 0.3524470473266286,
+            "TURN_RIGHT": 0.33528251355995664,
+            "ATTACK": 0.07417476455832973,
+            "USE": 0.001638330236412164,
+            "SELECT_NEXT_WEAPON": 6.167892183305281e-07
+          },
+          "most_visited": [
+            [
+              [
+                -3,
+                -4
+              ],
+              46
+            ],
+            [
+              [
+                -4,
+                0
+              ],
+              39
+            ],
+            [
+              [
+                1,
+                -1
+              ],
+              32
+            ],
+            [
+              [
+                -1,
+                -1
+              ],
+              24
+            ],
+            [
+              [
+                1,
+                -2
+              ],
+              20
+            ]
+          ],
+          "geometry": {
+            "sectors": 10,
+            "doors": 1,
+            "visited": 10,
+            "doors_visited": 1
+          },
+          "revisit": {
+            "eligible_revisits": 52,
+            "immediate_returns": 9,
+            "progress_within_window": 48,
+            "no_progress_within_window": 4,
+            "longest_no_progress": 48,
+            "horizon": 32
+          },
+          "mean_ms": 1.9797843000016258,
+          "p95_ms": 2.927716899964139,
+          "max_ms": 8.628705999967679,
+          "initial_cell": [
+            -2,
+            -1
+          ],
+          "task": "combat-door",
+          "tier": 3,
+          "layout_seed": 351002,
+          "tick_cap": 1600,
+          "coverage_128": 15,
+          "doors_traversed": 1,
+          "elapsed_tics": 1600,
+          "scores": {
+            "completion": 18.650000000000002,
+            "progression": 29.013333333333332,
+            "combat_exploration": 50.48666666666667
+          }
+        },
+        {
+          "map": "MAP01",
+          "wad": "v2-test-351003-combat-key.wad",
+          "seed": 487,
+          "exit": 0,
+          "survival": 1,
+          "keys": 1,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 3,
+          "damage": 0.0,
+          "coverage": 29,
+          "health": 100.0,
+          "ticks": 1601,
+          "reward": -1.0959999999999739,
+          "stuck": 0.013071895424836602,
+          "proxy": 30.6,
+          "decisions": 400,
+          "counters": {
+            "MOVE_LEFT": 49,
+            "TURN_LEFT": 141,
+            "use_edges": 1,
+            "near_door": 55,
+            "near_door_use": 0,
+            "door_approaches": 5,
+            "use_without_door": 1,
+            "enemy_visible": 111,
+            "enemy_centered": 74,
+            "attack_with_enemy": 63,
+            "attack_centered": 56,
+            "attack_no_enemy": 0,
+            "combat_move": 105,
+            "turn_without_move": 228,
+            "revisited_entries": 22,
+            "cell_entries": 50,
+            "ammo_spent_observed": 22,
+            "ammo_spent_without_enemy": 0,
+            "ATTACK": 63,
+            "TURN_RIGHT": 166,
+            "MOVE_RIGHT": 56,
+            "MOVE_FORWARD": 50,
+            "USE": 1
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.14940754215937632,
+            "MOVE_BACKWARD": 0.00032641309430082974,
+            "MOVE_LEFT": 0.12078368387485736,
+            "MOVE_RIGHT": 0.14232155262966167,
+            "TURN_LEFT": 0.3442462815191535,
+            "TURN_RIGHT": 0.4087973288997244,
+            "ATTACK": 0.15692247553845337,
+            "USE": 0.0020297551041143264,
+            "SELECT_NEXT_WEAPON": 9.19922493788321e-08
+          },
+          "most_visited": [
+            [
+              [
+                -5,
+                1
+              ],
+              124
+            ],
+            [
+              [
+                -4,
+                2
+              ],
+              32
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              29
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              25
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              17
+            ]
+          ],
+          "geometry": {
+            "sectors": 10,
+            "doors": 1,
+            "visited": 7,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 21,
+            "immediate_returns": 8,
+            "progress_within_window": 17,
+            "no_progress_within_window": 4,
+            "longest_no_progress": 125,
+            "horizon": 32
+          },
+          "mean_ms": 1.8692217350002238,
+          "p95_ms": 2.7754382499864505,
+          "max_ms": 3.848042000015539,
+          "initial_cell": [
+            -2,
+            0
+          ],
+          "task": "combat-key",
+          "tier": 4,
+          "layout_seed": 351003,
+          "tick_cap": 1600,
+          "coverage_128": 12,
+          "doors_traversed": 0,
+          "elapsed_tics": 1600,
+          "scores": {
+            "completion": 24.8,
+            "progression": 43.733333333333334,
+            "combat_exploration": 55.91666666666667
+          }
+        },
+        {
+          "map": "MAP01",
+          "wad": "v2-test-351003-combat-key.wad",
+          "seed": 809,
+          "exit": 0,
+          "survival": 1,
+          "keys": 1,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 3,
+          "damage": 57.0,
+          "coverage": 32,
+          "health": 78.0,
+          "ticks": 1601,
+          "reward": -1.9349999999999739,
+          "stuck": 0.009523809523809525,
+          "proxy": 28.380000000000003,
+          "decisions": 400,
+          "counters": {
+            "MOVE_LEFT": 43,
+            "TURN_LEFT": 114,
+            "use_edges": 6,
+            "near_door": 57,
+            "near_door_use": 6,
+            "door_approaches": 7,
+            "use_without_door": 0,
+            "enemy_visible": 108,
+            "enemy_centered": 57,
+            "attack_with_enemy": 43,
+            "attack_centered": 36,
+            "attack_no_enemy": 0,
+            "combat_move": 104,
+            "turn_without_move": 129,
+            "revisited_entries": 55,
+            "cell_entries": 86,
+            "ammo_spent_observed": 20,
+            "ammo_spent_without_enemy": 0,
+            "MOVE_BACKWARD": 1,
+            "ATTACK": 43,
+            "MOVE_FORWARD": 107,
+            "MOVE_RIGHT": 61,
+            "TURN_RIGHT": 139,
+            "USE": 6
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.2661541036271153,
+            "MOVE_BACKWARD": 0.0006471333452863462,
+            "MOVE_LEFT": 0.10552262861108734,
+            "MOVE_RIGHT": 0.15783313983649497,
+            "TURN_LEFT": 0.28088292788507574,
+            "TURN_RIGHT": 0.3319108533414398,
+            "ATTACK": 0.1068658958252203,
+            "USE": 0.011094841724926635,
+            "SELECT_NEXT_WEAPON": 9.400497948823474e-08
+          },
+          "most_visited": [
+            [
+              [
+                -6,
+                2
+              ],
+              55
+            ],
+            [
+              [
+                -6,
+                0
+              ],
+              44
+            ],
+            [
+              [
+                -2,
+                0
+              ],
+              30
+            ],
+            [
+              [
+                -5,
+                0
+              ],
+              26
+            ],
+            [
+              [
+                -3,
+                0
+              ],
+              24
+            ]
+          ],
+          "geometry": {
+            "sectors": 10,
+            "doors": 1,
+            "visited": 8,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 54,
+            "immediate_returns": 9,
+            "progress_within_window": 38,
+            "no_progress_within_window": 16,
+            "longest_no_progress": 93,
+            "horizon": 32
+          },
+          "mean_ms": 1.5431207850008377,
+          "p95_ms": 2.2236983999960103,
+          "max_ms": 3.792022000027373,
+          "initial_cell": [
+            -2,
+            0
+          ],
+          "task": "combat-key",
+          "tier": 4,
+          "layout_seed": 351003,
+          "tick_cap": 1600,
+          "coverage_128": 11,
+          "doors_traversed": 0,
+          "elapsed_tics": 1600,
+          "scores": {
+            "completion": 22.549999999999997,
+            "progression": 39.97333333333333,
+            "combat_exploration": 50.82666666666667
+          }
+        },
+        {
+          "map": "MAP01",
+          "wad": "v2-test-351004-combat-switch.wad",
+          "seed": 487,
+          "exit": 0,
+          "survival": 1,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 1,
+          "damage": 72.0,
+          "coverage": 22,
+          "health": 63.0,
+          "ticks": 1601,
+          "reward": -5.357999999999974,
+          "stuck": 0.0,
+          "proxy": 7.48,
+          "decisions": 400,
+          "counters": {
+            "TURN_RIGHT": 90,
+            "use_edges": 18,
+            "near_door": 9,
+            "near_door_use": 0,
+            "door_approaches": 2,
+            "use_without_door": 18,
+            "enemy_visible": 69,
+            "enemy_centered": 43,
+            "attack_with_enemy": 45,
+            "attack_centered": 39,
+            "attack_no_enemy": 0,
+            "combat_move": 69,
+            "turn_without_move": 100,
+            "revisited_entries": 27,
+            "cell_entries": 48,
+            "ammo_spent_observed": 16,
+            "ammo_spent_without_enemy": 1,
+            "TURN_LEFT": 69,
+            "MOVE_LEFT": 32,
+            "MOVE_RIGHT": 37,
+            "ATTACK": 45,
+            "MOVE_FORWARD": 46,
+            "USE": 18
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.11916947138915036,
+            "MOVE_BACKWARD": 5.8149660168018554e-05,
+            "MOVE_LEFT": 0.07399281982436522,
+            "MOVE_RIGHT": 0.09779733362898557,
+            "TURN_LEFT": 0.17636952575853954,
+            "TURN_RIGHT": 0.21097436699390787,
+            "ATTACK": 0.11140197514479631,
+            "USE": 0.04432294230196498,
+            "SELECT_NEXT_WEAPON": 3.895201323891539e-08
+          },
+          "most_visited": [
+            [
+              [
+                0,
+                2
+              ],
+              123
+            ],
+            [
+              [
+                -3,
+                0
+              ],
+              63
+            ],
+            [
+              [
+                -2,
+                1
+              ],
+              34
+            ],
+            [
+              [
+                1,
+                -2
+              ],
+              28
+            ],
+            [
+              [
+                -3,
+                2
+              ],
+              20
+            ]
+          ],
+          "geometry": {
+            "sectors": 10,
+            "doors": 1,
+            "visited": 7,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 27,
+            "immediate_returns": 16,
+            "progress_within_window": 18,
+            "no_progress_within_window": 9,
+            "longest_no_progress": 122,
+            "horizon": 32
+          },
+          "mean_ms": 1.9597155400005306,
+          "p95_ms": 2.6983744499801765,
+          "max_ms": 10.502572000007149,
+          "initial_cell": [
+            -1,
+            0
+          ],
+          "task": "combat-switch",
+          "tier": 4,
+          "layout_seed": 351004,
+          "tick_cap": 1600,
+          "coverage_128": 7,
+          "doors_traversed": 0,
+          "elapsed_tics": 1600,
+          "scores": {
+            "completion": 3.8000000000000003,
+            "progression": 4.106666666666667,
+            "combat_exploration": 13.193333333333335
+          }
+        },
+        {
+          "map": "MAP01",
+          "wad": "v2-test-351004-combat-switch.wad",
+          "seed": 809,
+          "exit": 0,
+          "survival": 1,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 1,
+          "damage": 72.0,
+          "coverage": 19,
+          "health": 53.0,
+          "ticks": 1601,
+          "reward": -5.384999999999974,
+          "stuck": 0.009259259259259259,
+          "proxy": 6.280000000000001,
+          "decisions": 400,
+          "counters": {
+            "TURN_RIGHT": 76,
+            "use_edges": 75,
+            "near_door": 198,
+            "near_door_use": 75,
+            "door_approaches": 2,
+            "use_without_door": 0,
+            "enemy_visible": 65,
+            "enemy_centered": 27,
+            "attack_with_enemy": 36,
+            "attack_centered": 26,
+            "attack_no_enemy": 0,
+            "combat_move": 65,
+            "turn_without_move": 74,
+            "revisited_entries": 26,
+            "cell_entries": 44,
+            "ammo_spent_observed": 15,
+            "ammo_spent_without_enemy": 0,
+            "TURN_LEFT": 63,
+            "MOVE_FORWARD": 43,
+            "MOVE_LEFT": 31,
+            "MOVE_RIGHT": 34,
+            "ATTACK": 36,
+            "USE": 77
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.10682255189397952,
+            "MOVE_BACKWARD": 1.2096402413872372e-05,
+            "MOVE_LEFT": 0.07921375287146316,
+            "MOVE_RIGHT": 0.08235017055172307,
+            "TURN_LEFT": 0.15657626444581813,
+            "TURN_RIGHT": 0.183222381109167,
+            "ATTACK": 0.08067069704307053,
+            "USE": 0.16629510097234987,
+            "SELECT_NEXT_WEAPON": 2.1504511875016715e-08
+          },
+          "most_visited": [
+            [
+              [
+                -1,
+                3
+              ],
+              195
+            ],
+            [
+              [
+                -2,
+                0
+              ],
+              37
+            ],
+            [
+              [
+                1,
+                -2
+              ],
+              30
+            ],
+            [
+              [
+                -1,
+                0
+              ],
+              25
+            ],
+            [
+              [
+                1,
+                -1
+              ],
+              24
+            ]
+          ],
+          "geometry": {
+            "sectors": 10,
+            "doors": 1,
+            "visited": 6,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 26,
+            "immediate_returns": 16,
+            "progress_within_window": 12,
+            "no_progress_within_window": 14,
+            "longest_no_progress": 215,
+            "horizon": 32
+          },
+          "mean_ms": 1.513369219999987,
+          "p95_ms": 2.1803014999875354,
+          "max_ms": 2.857247000008556,
+          "initial_cell": [
+            -1,
+            0
+          ],
+          "task": "combat-switch",
+          "tier": 4,
+          "layout_seed": 351004,
+          "tick_cap": 1600,
+          "coverage_128": 6,
+          "doors_traversed": 0,
+          "elapsed_tics": 1600,
+          "scores": {
+            "completion": 3.1999999999999997,
+            "progression": 3.3066666666666666,
+            "combat_exploration": 11.443333333333335
+          }
+        },
+        {
+          "map": "MAP17",
+          "wad": "freedoom2.wad",
+          "seed": 487,
+          "exit": 0,
+          "survival": 0,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 2,
+          "damage": 102.0,
+          "coverage": 26,
+          "health": -2.0,
+          "ticks": 1287,
+          "reward": -6.009000000000003,
+          "stuck": 0.009174311926605505,
+          "proxy": 0.2799999999999976,
+          "decisions": 322,
+          "counters": {
+            "use_edges": 1,
+            "near_door": 0,
+            "near_door_use": 0,
+            "door_approaches": 0,
+            "use_without_door": 1,
+            "enemy_visible": 61,
+            "enemy_centered": 36,
+            "attack_with_enemy": 11,
+            "attack_centered": 11,
+            "attack_no_enemy": 0,
+            "combat_move": 44,
+            "turn_without_move": 92,
+            "revisited_entries": 14,
+            "cell_entries": 39,
+            "ammo_spent_observed": 0,
+            "ammo_spent_without_enemy": 0,
+            "TURN_RIGHT": 53,
+            "MOVE_FORWARD": 81,
+            "USE": 1,
+            "TURN_LEFT": 92,
+            "MOVE_RIGHT": 25,
+            "MOVE_LEFT": 5,
+            "ATTACK": 11
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.2589290896806979,
+            "MOVE_BACKWARD": 7.995578934490452e-05,
+            "MOVE_LEFT": 0.016826202337642513,
+            "MOVE_RIGHT": 0.07520189895333557,
+            "TURN_LEFT": 0.26281285110992336,
+            "TURN_RIGHT": 0.16544543472476317,
+            "ATTACK": 0.03191718719366544,
+            "USE": 0.0009211572582371091,
+            "SELECT_NEXT_WEAPON": 8.4046817550566e-08
+          },
+          "most_visited": [
+            [
+              [
+                -21,
+                -3
+              ],
+              126
+            ],
+            [
+              [
+                -21,
+                -2
+              ],
+              30
+            ],
+            [
+              [
+                -20,
+                4
+              ],
+              28
+            ],
+            [
+              [
+                -20,
+                3
+              ],
+              23
+            ],
+            [
+              [
+                -20,
+                0
+              ],
+              14
+            ]
+          ],
+          "geometry": {
+            "sectors": 198,
+            "doors": 9,
+            "visited": 9,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 12,
+            "immediate_returns": 2,
+            "progress_within_window": 11,
+            "no_progress_within_window": 1,
+            "longest_no_progress": 126,
+            "horizon": 32
+          },
+          "mean_ms": 2.1971172484476797,
+          "p95_ms": 3.465167249993328,
+          "max_ms": 12.096257999985482,
+          "initial_cell": [
+            -21,
+            -2
+          ],
+          "task": "public",
+          "tier": 4,
+          "layout_seed": 351050,
+          "tick_cap": 4200,
+          "coverage_128": 13,
+          "doors_traversed": 0,
+          "elapsed_tics": 1286,
+          "scores": {
+            "completion": 3.0999999999999996,
+            "progression": 0.7733333333333334,
+            "combat_exploration": 8.926666666666664
+          }
+        },
+        {
+          "map": "MAP17",
+          "wad": "freedoom2.wad",
+          "seed": 809,
+          "exit": 0,
+          "survival": 0,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 0,
+          "damage": 114.0,
+          "coverage": 29,
+          "health": -14.0,
+          "ticks": 1318,
+          "reward": -7.585000000000003,
+          "stuck": 0.008403361344537815,
+          "proxy": -5.239999999999998,
+          "decisions": 330,
+          "counters": {
+            "use_edges": 1,
+            "near_door": 0,
+            "near_door_use": 0,
+            "door_approaches": 0,
+            "use_without_door": 1,
+            "enemy_visible": 69,
+            "enemy_centered": 41,
+            "attack_with_enemy": 5,
+            "attack_centered": 5,
+            "attack_no_enemy": 0,
+            "combat_move": 54,
+            "turn_without_move": 91,
+            "revisited_entries": 12,
+            "cell_entries": 40,
+            "ammo_spent_observed": 0,
+            "ammo_spent_without_enemy": 0,
+            "TURN_RIGHT": 59,
+            "MOVE_FORWARD": 78,
+            "USE": 1,
+            "TURN_LEFT": 105,
+            "MOVE_RIGHT": 26,
+            "ATTACK": 5,
+            "MOVE_LEFT": 15
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.2469616235684321,
+            "MOVE_BACKWARD": 8.390705791493466e-05,
+            "MOVE_LEFT": 0.04829724727764405,
+            "MOVE_RIGHT": 0.07545126943991982,
+            "TURN_LEFT": 0.29225165858950164,
+            "TURN_RIGHT": 0.17935924560938613,
+            "ATTACK": 0.020762083174450247,
+            "USE": 0.0009002509097724025,
+            "SELECT_NEXT_WEAPON": 8.243145632221998e-08
+          },
+          "most_visited": [
+            [
+              [
+                -21,
+                -3
+              ],
+              126
+            ],
+            [
+              [
+                -21,
+                -2
+              ],
+              30
+            ],
+            [
+              [
+                -20,
+                4
+              ],
+              28
+            ],
+            [
+              [
+                -20,
+                3
+              ],
+              23
+            ],
+            [
+              [
+                -20,
+                0
+              ],
+              14
+            ]
+          ],
+          "geometry": {
+            "sectors": 198,
+            "doors": 9,
+            "visited": 9,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 12,
+            "immediate_returns": 2,
+            "progress_within_window": 11,
+            "no_progress_within_window": 1,
+            "longest_no_progress": 126,
+            "horizon": 32
+          },
+          "mean_ms": 2.795336278788427,
+          "p95_ms": 5.067835149995406,
+          "max_ms": 12.485470000001442,
+          "initial_cell": [
+            -21,
+            -2
+          ],
+          "task": "public",
+          "tier": 4,
+          "layout_seed": 351050,
+          "tick_cap": 4200,
+          "coverage_128": 14,
+          "doors_traversed": 0,
+          "elapsed_tics": 1317,
+          "scores": {
+            "completion": -2.9000000000000004,
+            "progression": -7.386666666666666,
+            "combat_exploration": -8.763333333333332
+          }
+        },
+        {
+          "map": "MAP18",
+          "wad": "freedoom2.wad",
+          "seed": 487,
+          "exit": 0,
+          "survival": 1,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 4,
+          "damage": 63.0,
+          "coverage": 32,
+          "health": 37.0,
+          "ticks": 4201,
+          "reward": -36.42300000000012,
+          "stuck": 0.787350054525627,
+          "proxy": 21.02,
+          "decisions": 1050,
+          "counters": {
+            "MOVE_RIGHT": 77,
+            "ATTACK": 78,
+            "use_edges": 0,
+            "near_door": 828,
+            "near_door_use": 0,
+            "door_approaches": 1,
+            "use_without_door": 0,
+            "enemy_visible": 177,
+            "enemy_centered": 127,
+            "attack_with_enemy": 78,
+            "attack_centered": 77,
+            "attack_no_enemy": 0,
+            "combat_move": 165,
+            "turn_without_move": 45,
+            "revisited_entries": 30,
+            "cell_entries": 61,
+            "ammo_spent_observed": 26,
+            "ammo_spent_without_enemy": 0,
+            "MOVE_LEFT": 64,
+            "TURN_LEFT": 75,
+            "TURN_RIGHT": 48,
+            "MOVE_BACKWARD": 1,
+            "MOVE_FORWARD": 783
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.7489554428692721,
+            "MOVE_BACKWARD": 0.00016119030677732738,
+            "MOVE_LEFT": 0.06289157914780419,
+            "MOVE_RIGHT": 0.07044748882886653,
+            "TURN_LEFT": 0.05875396964123289,
+            "TURN_RIGHT": 0.04363299092846622,
+            "ATTACK": 0.07283823042019763,
+            "USE": 0.00016037778831732145,
+            "SELECT_NEXT_WEAPON": 1.4970400610038365e-07
+          },
+          "most_visited": [
+            [
+              [
+                2,
+                12
+              ],
+              815
+            ],
+            [
+              [
+                -1,
+                3
+              ],
+              37
+            ],
+            [
+              [
+                -3,
+                2
+              ],
+              24
+            ],
+            [
+              [
+                0,
+                4
+              ],
+              24
+            ],
+            [
+              [
+                -2,
+                2
+              ],
+              20
+            ]
+          ],
+          "geometry": {
+            "sectors": 278,
+            "doors": 12,
+            "visited": 4,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 30,
+            "immediate_returns": 14,
+            "progress_within_window": 30,
+            "no_progress_within_window": 0,
+            "longest_no_progress": 814,
+            "horizon": 32
+          },
+          "mean_ms": 2.8825743114284057,
+          "p95_ms": 5.472012599980757,
+          "max_ms": 13.58604000000696,
+          "initial_cell": [
+            -1,
+            3
+          ],
+          "task": "public",
+          "tier": 4,
+          "layout_seed": 351051,
+          "tick_cap": 4200,
+          "coverage_128": 16,
+          "doors_traversed": 0,
+          "elapsed_tics": 4200,
+          "scores": {
+            "completion": 15.249999999999998,
+            "progression": 19.493333333333332,
+            "combat_exploration": 47.10666666666667
+          }
+        },
+        {
+          "map": "MAP18",
+          "wad": "freedoom2.wad",
+          "seed": 809,
+          "exit": 0,
+          "survival": 1,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 4,
+          "damage": 69.0,
+          "coverage": 50,
+          "health": 31.0,
+          "ticks": 4201,
+          "reward": -27.00600000000009,
+          "stuck": 0.5829081632653061,
+          "proxy": 27.86,
+          "decisions": 1050,
+          "counters": {
+            "MOVE_RIGHT": 74,
+            "ATTACK": 75,
+            "use_edges": 0,
+            "near_door": 578,
+            "near_door_use": 0,
+            "door_approaches": 6,
+            "use_without_door": 0,
+            "enemy_visible": 232,
+            "enemy_centered": 117,
+            "attack_with_enemy": 75,
+            "attack_centered": 60,
+            "attack_no_enemy": 0,
+            "combat_move": 182,
+            "turn_without_move": 200,
+            "revisited_entries": 70,
+            "cell_entries": 119,
+            "ammo_spent_observed": 27,
+            "ammo_spent_without_enemy": 0,
+            "MOVE_LEFT": 58,
+            "TURN_LEFT": 245,
+            "TURN_RIGHT": 94,
+            "MOVE_BACKWARD": 1,
+            "MOVE_FORWARD": 658
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.6403358656127919,
+            "MOVE_BACKWARD": 0.0003099613939914302,
+            "MOVE_LEFT": 0.05727734164364172,
+            "MOVE_RIGHT": 0.06960954558847134,
+            "TURN_LEFT": 0.23958526303758174,
+            "TURN_RIGHT": 0.09245412036537388,
+            "ATTACK": 0.06235583160954206,
+            "USE": 6.825259190457723e-05,
+            "SELECT_NEXT_WEAPON": 2.3062349068924343e-07
+          },
+          "most_visited": [
+            [
+              [
+                2,
+                12
+              ],
+              480
+            ],
+            [
+              [
+                -2,
+                10
+              ],
+              77
+            ],
+            [
+              [
+                -1,
+                1
+              ],
+              67
+            ],
+            [
+              [
+                2,
+                3
+              ],
+              39
+            ],
+            [
+              [
+                -1,
+                3
+              ],
+              30
+            ]
+          ],
+          "geometry": {
+            "sectors": 278,
+            "doors": 12,
+            "visited": 5,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 70,
+            "immediate_returns": 17,
+            "progress_within_window": 66,
+            "no_progress_within_window": 4,
+            "longest_no_progress": 479,
+            "horizon": 32
+          },
+          "mean_ms": 1.773665151428293,
+          "p95_ms": 2.850129199995876,
+          "max_ms": 7.0347969999602356,
+          "initial_cell": [
+            -1,
+            3
+          ],
+          "task": "public",
+          "tier": 4,
+          "layout_seed": 351051,
+          "tick_cap": 4200,
+          "coverage_128": 19,
+          "doors_traversed": 0,
+          "elapsed_tics": 4200,
+          "scores": {
+            "completion": 18.55,
+            "progression": 23.813333333333336,
+            "combat_exploration": 56.88666666666667
+          }
+        },
+        {
+          "map": "MAP19",
+          "wad": "freedoom2.wad",
+          "seed": 487,
+          "exit": 0,
+          "survival": 0,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 14,
+          "damage": 129.0,
+          "coverage": 29,
+          "health": -29.0,
+          "ticks": 508,
+          "reward": 3.389000000000002,
+          "stuck": 0.03361344537815126,
+          "proxy": 35.86,
+          "decisions": 127,
+          "counters": {
+            "MOVE_LEFT": 42,
+            "ATTACK": 37,
+            "use_edges": 0,
+            "near_door": 0,
+            "near_door_use": 0,
+            "door_approaches": 0,
+            "use_without_door": 0,
+            "enemy_visible": 116,
+            "enemy_centered": 83,
+            "attack_with_enemy": 37,
+            "attack_centered": 34,
+            "attack_no_enemy": 0,
+            "combat_move": 116,
+            "turn_without_move": 7,
+            "revisited_entries": 14,
+            "cell_entries": 42,
+            "ammo_spent_observed": 14,
+            "ammo_spent_without_enemy": 0,
+            "TURN_LEFT": 43,
+            "TURN_RIGHT": 19,
+            "MOVE_RIGHT": 71,
+            "MOVE_FORWARD": 20
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.14342611993106447,
+            "MOVE_BACKWARD": 0.001665565371620602,
+            "MOVE_LEFT": 0.34118937180224307,
+            "MOVE_RIGHT": 0.5402195915815526,
+            "TURN_LEFT": 0.33811345225425554,
+            "TURN_RIGHT": 0.17086687695766917,
+            "ATTACK": 0.27229684891196615,
+            "USE": 2.302929372315066e-06,
+            "SELECT_NEXT_WEAPON": 1.318338494371351e-05
+          },
+          "most_visited": [
+            [
+              [
+                9,
+                -12
+              ],
+              19
+            ],
+            [
+              [
+                9,
+                -13
+              ],
+              17
+            ],
+            [
+              [
+                3,
+                -10
+              ],
+              13
+            ],
+            [
+              [
+                3,
+                -9
+              ],
+              9
+            ],
+            [
+              [
+                2,
+                -9
+              ],
+              9
+            ]
+          ],
+          "geometry": {
+            "sectors": 289,
+            "doors": 6,
+            "visited": 7,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 8,
+            "immediate_returns": 7,
+            "progress_within_window": 8,
+            "no_progress_within_window": 0,
+            "longest_no_progress": 31,
+            "horizon": 32
+          },
+          "mean_ms": 1.4992662440992652,
+          "p95_ms": 2.022208799991176,
+          "max_ms": 2.2801590000085525,
+          "initial_cell": [
+            9,
+            -12
+          ],
+          "task": "public",
+          "tier": 4,
+          "layout_seed": 351052,
+          "tick_cap": 4200,
+          "coverage_128": 14,
+          "doors_traversed": 0,
+          "elapsed_tics": 507,
+          "scores": {
+            "completion": 38.349999999999994,
+            "progression": 47.413333333333334,
+            "combat_exploration": 115.43666666666665
+          }
+        },
+        {
+          "map": "MAP19",
+          "wad": "freedoom2.wad",
+          "seed": 809,
+          "exit": 0,
+          "survival": 0,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 2,
+          "damage": 132.0,
+          "coverage": 13,
+          "health": -32.0,
+          "ticks": 440,
+          "reward": -4.2090000000000005,
+          "stuck": 0.03,
+          "proxy": -6.720000000000001,
+          "decisions": 110,
+          "counters": {
+            "MOVE_LEFT": 45,
+            "ATTACK": 36,
+            "use_edges": 0,
+            "near_door": 0,
+            "near_door_use": 0,
+            "door_approaches": 0,
+            "use_without_door": 0,
+            "enemy_visible": 107,
+            "enemy_centered": 81,
+            "attack_with_enemy": 36,
+            "attack_centered": 32,
+            "attack_no_enemy": 0,
+            "combat_move": 100,
+            "turn_without_move": 10,
+            "revisited_entries": 11,
+            "cell_entries": 23,
+            "ammo_spent_observed": 13,
+            "ammo_spent_without_enemy": 0,
+            "TURN_LEFT": 18,
+            "TURN_RIGHT": 27,
+            "MOVE_RIGHT": 55,
+            "MOVE_FORWARD": 12
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.12560124893006294,
+            "MOVE_BACKWARD": 8.212843491654874e-05,
+            "MOVE_LEFT": 0.4232989232366328,
+            "MOVE_RIGHT": 0.4708644372320465,
+            "TURN_LEFT": 0.18227680101927837,
+            "TURN_RIGHT": 0.2114482776830321,
+            "ATTACK": 0.3293823183969879,
+            "USE": 1.0735003346256074e-06,
+            "SELECT_NEXT_WEAPON": 2.7444273529732374e-07
+          },
+          "most_visited": [
+            [
+              [
+                8,
+                -12
+              ],
+              29
+            ],
+            [
+              [
+                9,
+                -12
+              ],
+              25
+            ],
+            [
+              [
+                9,
+                -13
+              ],
+              18
+            ],
+            [
+              [
+                4,
+                -10
+              ],
+              9
+            ],
+            [
+              [
+                4,
+                -11
+              ],
+              7
+            ]
+          ],
+          "geometry": {
+            "sectors": 289,
+            "doors": 6,
+            "visited": 6,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 10,
+            "immediate_returns": 10,
+            "progress_within_window": 10,
+            "no_progress_within_window": 0,
+            "longest_no_progress": 36,
+            "horizon": 32
+          },
+          "mean_ms": 1.5160598818201008,
+          "p95_ms": 2.1090777499978226,
+          "max_ms": 2.426723999974456,
+          "initial_cell": [
+            9,
+            -12
+          ],
+          "task": "public",
+          "tier": 4,
+          "layout_seed": 351052,
+          "tick_cap": 4200,
+          "coverage_128": 7,
+          "doors_traversed": 0,
+          "elapsed_tics": 439,
+          "scores": {
+            "completion": -1.0,
+            "progression": -5.093333333333334,
+            "combat_exploration": -2.2566666666666677
+          }
+        },
+        {
+          "map": "MAP20",
+          "wad": "freedoom2.wad",
+          "seed": 487,
+          "exit": 0,
+          "survival": 1,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 0,
+          "damage": 0.0,
+          "coverage": 30,
+          "health": 100.0,
+          "ticks": 4201,
+          "reward": -12.600000000000033,
+          "stuck": 0.0,
+          "proxy": 12.0,
+          "decisions": 1050,
+          "counters": {
+            "USE": 39,
+            "use_edges": 39,
+            "near_door": 6,
+            "near_door_use": 0,
+            "door_approaches": 2,
+            "use_without_door": 39,
+            "enemy_visible": 0,
+            "enemy_centered": 0,
+            "attack_with_enemy": 0,
+            "attack_centered": 0,
+            "attack_no_enemy": 0,
+            "combat_move": 0,
+            "turn_without_move": 545,
+            "revisited_entries": 7,
+            "cell_entries": 36,
+            "ammo_spent_observed": 0,
+            "ammo_spent_without_enemy": 0,
+            "TURN_LEFT": 302,
+            "TURN_RIGHT": 295,
+            "MOVE_FORWARD": 66,
+            "MOVE_RIGHT": 1
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.06296731013038868,
+            "MOVE_BACKWARD": 3.5844238382931346e-06,
+            "MOVE_LEFT": 3.0119822071885358e-05,
+            "MOVE_RIGHT": 0.0003926968446844629,
+            "TURN_LEFT": 0.29469721083396594,
+            "TURN_RIGHT": 0.2729933873152463,
+            "ATTACK": 2.6970561718367347e-05,
+            "USE": 0.026826665883874584,
+            "SELECT_NEXT_WEAPON": 2.4857563115255664e-08
+          },
+          "most_visited": [
+            [
+              [
+                0,
+                -3
+              ],
+              429
+            ],
+            [
+              [
+                -4,
+                -6
+              ],
+              427
+            ],
+            [
+              [
+                2,
+                0
+              ],
+              38
+            ],
+            [
+              [
+                -1,
+                1
+              ],
+              21
+            ],
+            [
+              [
+                -1,
+                -2
+              ],
+              16
+            ]
+          ],
+          "geometry": {
+            "sectors": 414,
+            "doors": 15,
+            "visited": 5,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 7,
+            "immediate_returns": 1,
+            "progress_within_window": 7,
+            "no_progress_within_window": 0,
+            "longest_no_progress": 429,
+            "horizon": 32
+          },
+          "mean_ms": 1.646755570475361,
+          "p95_ms": 2.3857437499941625,
+          "max_ms": 12.285659999974996,
+          "initial_cell": [
+            0,
+            -3
+          ],
+          "task": "public",
+          "tier": 4,
+          "layout_seed": 351053,
+          "tick_cap": 4200,
+          "coverage_128": 13,
+          "doors_traversed": 0,
+          "elapsed_tics": 4200,
+          "scores": {
+            "completion": 6.0,
+            "progression": 8.0,
+            "combat_exploration": 17.5
+          }
+        },
+        {
+          "map": "MAP20",
+          "wad": "freedoom2.wad",
+          "seed": 809,
+          "exit": 0,
+          "survival": 1,
+          "keys": 0,
+          "doors": 0,
+          "unlocks": 0,
+          "kills": 0,
+          "damage": 0.0,
+          "coverage": 30,
+          "health": 100.0,
+          "ticks": 4201,
+          "reward": -12.600000000000033,
+          "stuck": 0.0,
+          "proxy": 12.0,
+          "decisions": 1050,
+          "counters": {
+            "USE": 39,
+            "use_edges": 39,
+            "near_door": 6,
+            "near_door_use": 0,
+            "door_approaches": 2,
+            "use_without_door": 39,
+            "enemy_visible": 0,
+            "enemy_centered": 0,
+            "attack_with_enemy": 0,
+            "attack_centered": 0,
+            "attack_no_enemy": 0,
+            "combat_move": 0,
+            "turn_without_move": 545,
+            "revisited_entries": 7,
+            "cell_entries": 36,
+            "ammo_spent_observed": 0,
+            "ammo_spent_without_enemy": 0,
+            "TURN_LEFT": 302,
+            "TURN_RIGHT": 295,
+            "MOVE_FORWARD": 66,
+            "MOVE_RIGHT": 1
+          },
+          "mean_button_probability": {
+            "MOVE_FORWARD": 0.06296731013038868,
+            "MOVE_BACKWARD": 3.5844238382931346e-06,
+            "MOVE_LEFT": 3.0119822071885358e-05,
+            "MOVE_RIGHT": 0.0003926968446844629,
+            "TURN_LEFT": 0.29469721083396594,
+            "TURN_RIGHT": 0.2729933873152463,
+            "ATTACK": 2.6970561718367347e-05,
+            "USE": 0.026826665883874584,
+            "SELECT_NEXT_WEAPON": 2.4857563115255664e-08
+          },
+          "most_visited": [
+            [
+              [
+                0,
+                -3
+              ],
+              429
+            ],
+            [
+              [
+                -4,
+                -6
+              ],
+              427
+            ],
+            [
+              [
+                2,
+                0
+              ],
+              38
+            ],
+            [
+              [
+                -1,
+                1
+              ],
+              21
+            ],
+            [
+              [
+                -1,
+                -2
+              ],
+              16
+            ]
+          ],
+          "geometry": {
+            "sectors": 414,
+            "doors": 15,
+            "visited": 5,
+            "doors_visited": 0
+          },
+          "revisit": {
+            "eligible_revisits": 7,
+            "immediate_returns": 1,
+            "progress_within_window": 7,
+            "no_progress_within_window": 0,
+            "longest_no_progress": 429,
+            "horizon": 32
+          },
+          "mean_ms": 1.445690719999729,
+          "p95_ms": 2.378758750026577,
+          "max_ms": 6.214205999981459,
+          "initial_cell": [
+            0,
+            -3
+          ],
+          "task": "public",
+          "tier": 4,
+          "layout_seed": 351053,
+          "tick_cap": 4200,
+          "coverage_128": 13,
+          "doors_traversed": 0,
+          "elapsed_tics": 4200,
+          "scores": {
+            "completion": 6.0,
+            "progression": 8.0,
+            "combat_exploration": 17.5
+          }
+        }
+      ]
+    }
+  }
+}

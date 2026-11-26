@@ -1,0 +1,53 @@
+{
+  "visual": null,
+  "aux": 0.1,
+  "seed": 323,
+  "train_decisions": 13074,
+  "dev_decisions": 1551,
+  "extra_demos": "runs/v2-combat/combat-v2/aggregate-2.npz",
+  "init_weights": "runs/v2-combat/combat-v2/round-1.pt",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.23860002967339117,
+      "dev_loss": 0.1894743568622149,
+      "seconds": 1.7852480960000037
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.20451389209738055,
+      "dev_loss": 0.19137810743772066,
+      "seconds": 3.194186411000004
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1943086547758973,
+      "dev_loss": 0.19046601079977477,
+      "seconds": 4.675111188999992
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.18409256781767874,
+      "dev_loss": 0.18515101304421058,
+      "seconds": 5.961927630999995
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.17765746996240708,
+      "dev_loss": 0.18206086812111047,
+      "seconds": 7.224913063999992
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.17262073020333224,
+      "dev_loss": 0.18881746094960433,
+      "seconds": 8.597582716999995
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.16584684186190077,
+      "dev_loss": 0.18547365470574453,
+      "seconds": 9.885996515000002
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "visual": null,
+  "aux": 0.1,
+  "seed": 322,
+  "train_decisions": 10266,
+  "dev_decisions": 1551,
+  "extra_demos": "runs/v2-combat/combat-v2/aggregate-1.npz",
+  "init_weights": "training/checkpoints/imitation-v1/spatial-public.pt",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2520927358188747,
+      "dev_loss": 0.19439200254587027,
+      "seconds": 3.549863547000001
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2067473985162782,
+      "dev_loss": 0.18678973156672257,
+      "seconds": 4.740069762999994
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1952148859883532,
+      "dev_loss": 0.18674377294687125,
+      "seconds": 5.9863628869999985
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1861906189609457,
+      "dev_loss": 0.18590775074867102,
+      "seconds": 6.953457156999988
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.17845911633821182,
+      "dev_loss": 0.1814255198607078,
+      "seconds": 8.067095993999999
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.17449271274201664,
+      "dev_loss": 0.18689835759309623,
+      "seconds": 9.238576909999992
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.16887210272712472,
+      "dev_loss": 0.18404938739079696,
+      "seconds": 10.275169427999998
+    }
+  ]
+}

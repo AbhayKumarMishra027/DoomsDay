@@ -1,0 +1,53 @@
+{
+  "visual": null,
+  "aux": 0.1,
+  "seed": 322,
+  "train_decisions": 10943,
+  "dev_decisions": 1551,
+  "extra_demos": "runs/v2-combat/dagger-v2/aggregate-1.npz",
+  "init_weights": "training/checkpoints/imitation-v1/spatial.pt",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.32445673592561897,
+      "dev_loss": 0.20712736478218666,
+      "seconds": 3.2894843380000083
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2479463626825532,
+      "dev_loss": 0.2001668535746061,
+      "seconds": 4.637129549999997
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2303926218734231,
+      "dev_loss": 0.19612743533574617,
+      "seconds": 5.872753179
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.21933358024026073,
+      "dev_loss": 0.19322078904280296,
+      "seconds": 6.894496713000009
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.21015938163496728,
+      "dev_loss": 0.19041252938600686,
+      "seconds": 8.221008194000007
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.20186365967573122,
+      "dev_loss": 0.19257288712721604,
+      "seconds": 9.307542233000007
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.1964058257466139,
+      "dev_loss": 0.19261533938921416,
+      "seconds": 10.530990696000003
+    }
+  ]
+}

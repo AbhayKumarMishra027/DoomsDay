@@ -1,0 +1,62 @@
+[
+  {
+    "split": "dev",
+    "task": "corridor-combat",
+    "seed": 251000,
+    "passed": true
+  },
+  {
+    "split": "dev",
+    "task": "island-ambush",
+    "seed": 251001,
+    "passed": true
+  },
+  {
+    "split": "dev",
+    "task": "combat-door",
+    "seed": 251002,
+    "passed": true
+  },
+  {
+    "split": "dev",
+    "task": "combat-key",
+    "seed": 251003,
+    "passed": true
+  },
+  {
+    "split": "dev",
+    "task": "combat-switch",
+    "seed": 251004,
+    "passed": true
+  },
+  {
+    "split": "test",
+    "task": "corridor-combat",
+    "seed": 351000,
+    "passed": true
+  },
+  {
+    "split": "test",
+    "task": "island-ambush",
+    "seed": 351001,
+    "passed": true
+  },
+  {
+    "split": "test",
+    "task": "combat-door",
+    "seed": 351002,
+    "passed": true
+  },
+  {
+    "split": "test",
+    "task": "combat-key",
+    "seed": 351003,
+    "passed": true
+  },
+  {
+    "split": "test",
+    "task": "combat-switch",
+    "seed": 351004,
+    "passed": true
+  }
+]

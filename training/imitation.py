@@ -34,10 +34,13 @@ def episode(spec):
     )
 
 
-def encode_demos(frames, buttons, phases):
-    fields = [field.numpy() for field in pack(frames, "cpu", "rgbd")]
+def encode_demos(frames, buttons, phases, previous_actions=None, include_pixels=True):
+    fields = [field.numpy() for field in pack(frames, "cpu", "rgbd" if include_pixels else None)]
+    if not include_pixels:
+        fields.append(np.zeros((len(frames), 1, 1, 4), dtype=np.uint8))
     buttons = np.stack(buttons)
-    previous = np.concatenate((np.zeros_like(buttons[:1]), buttons[:-1]))
+    previous = (np.concatenate((np.zeros_like(buttons[:1]), buttons[:-1]))
+                if previous_actions is None else np.stack(previous_actions))
     labels = np.where(buttons[:, :6:2], 1, np.where(buttons[:, 1:6:2], 2, 0))
     labels = np.concatenate((labels, buttons[:, 6:]), 1).astype(np.int64)
     interaction = np.zeros(len(labels), dtype=np.int64)

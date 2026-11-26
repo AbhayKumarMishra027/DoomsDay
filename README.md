@@ -91,3 +91,5 @@ The [visit-memory experiment](docs/VISIT-MEMORY.md) adds a targeted exploration
 curriculum and a three-way comparison with both prior checkpoints.
 The [competition imitation candidate](docs/IMITATION.md) documents measured
 gains from demonstrations, with an [updated project brief](docs/imitation-brief.pdf).
+The [V2 combat and DAgger study](docs/COMBAT-V2.md) archives a separate research
+candidate, without altering the deployed entry point or its weights.
