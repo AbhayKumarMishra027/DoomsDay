@@ -1,0 +1,1111 @@
+{
+  "split": "dev",
+  "seeds": [
+    41
+  ],
+  "models": {
+    "release": {
+      "procedural": {
+        "summary": {
+          "exit": 0.1,
+          "survival": 0.3,
+          "coverage": 25.7,
+          "kills": 0.5,
+          "keys": 0.0,
+          "doors": 0.0,
+          "unlocks": 0.0,
+          "damage": 73.8,
+          "proxy": 10.552,
+          "weighted_proxy": 4.199090909090909,
+          "episodes": 10,
+          "mean_ms": 2.3028950478182377
+        },
+        "rows": [
+          {
+            "tier": 1,
+            "map": "diverse-dev-1-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 1,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 0.0,
+            "coverage": 49,
+            "ticks": 2401,
+            "reward": -7.448999999999887,
+            "stuck": 0.00539568345323741,
+            "proxy": 19.6,
+            "mean_ms": 2.292376331666901,
+            "max_ms": 4.614044999982525
+          },
+          {
+            "tier": 1,
+            "map": "diverse-dev-1-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 1,
+            "survival": 1,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 0.0,
+            "coverage": 35,
+            "ticks": 0,
+            "reward": 6.005000000000053,
+            "stuck": 0.02112676056338028,
+            "proxy": 116.0,
+            "mean_ms": 2.3763945840542533,
+            "max_ms": 5.530124000017622
+          },
+          {
+            "tier": 2,
+            "map": "diverse-dev-2-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 105.0,
+            "coverage": 26,
+            "ticks": 1041,
+            "reward": -6.923000000000002,
+            "stuck": 0.01646090534979424,
+            "proxy": -5.8999999999999995,
+            "mean_ms": 2.1144301269229206,
+            "max_ms": 6.691057999944405
+          },
+          {
+            "tier": 2,
+            "map": "diverse-dev-2-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 105.0,
+            "coverage": 24,
+            "ticks": 767,
+            "reward": -5.9620000000000015,
+            "stuck": 0.00546448087431694,
+            "proxy": -6.699999999999998,
+            "mean_ms": 2.2577168437504604,
+            "max_ms": 5.845337999971889
+          },
+          {
+            "tier": 3,
+            "map": "diverse-dev-3-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 102.0,
+            "coverage": 8,
+            "ticks": 468,
+            "reward": -5.090000000000001,
+            "stuck": 0.03571428571428571,
+            "proxy": -12.92,
+            "mean_ms": 2.141396017091463,
+            "max_ms": 5.640808999999081
+          },
+          {
+            "tier": 3,
+            "map": "diverse-dev-3-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 108.0,
+            "coverage": 28,
+            "ticks": 1380,
+            "reward": -7.963999999999998,
+            "stuck": 0.012539184952978056,
+            "proxy": -5.2799999999999985,
+            "mean_ms": 2.8694134086956606,
+            "max_ms": 7.893470999988494
+          },
+          {
+            "tier": 4,
+            "map": "diverse-dev-4-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 1,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 1,
+            "damage": 0.0,
+            "coverage": 19,
+            "ticks": 2401,
+            "reward": -7.164999999999887,
+            "stuck": 0.023423423423423424,
+            "proxy": 10.600000000000001,
+            "mean_ms": 2.457151003333896,
+            "max_ms": 11.083702000007634
+          },
+          {
+            "tier": 4,
+            "map": "diverse-dev-4-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 105.0,
+            "coverage": 7,
+            "ticks": 476,
+            "reward": -5.167000000000001,
+            "stuck": 0.03508771929824561,
+            "proxy": -13.5,
+            "mean_ms": 2.1744200924359087,
+            "max_ms": 3.6454280000270955
+          },
+          {
+            "tier": 5,
+            "map": "diverse-dev-5-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 2,
+            "damage": 111.0,
+            "coverage": 11,
+            "ticks": 531,
+            "reward": -4.0470000000000015,
+            "stuck": 0.015503875968992248,
+            "proxy": -6.26,
+            "mean_ms": 2.34089301503724,
+            "max_ms": 3.962725999997474
+          },
+          {
+            "tier": 5,
+            "map": "diverse-dev-5-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 2,
+            "damage": 102.0,
+            "coverage": 50,
+            "ticks": 1231,
+            "reward": -6.119000000000002,
+            "stuck": 0.01048951048951049,
+            "proxy": 9.879999999999999,
+            "mean_ms": 2.0047590551936767,
+            "max_ms": 7.534383000006528
+          }
+        ]
+      },
+      "freedoom": {
+        "summary": {
+          "exit": 0.0,
+          "survival": 0.0,
+          "coverage": 45.5,
+          "kills": 3.5,
+          "keys": 0.0,
+          "doors": 0.5,
+          "unlocks": 0.0,
+          "damage": 108.5,
+          "proxy": 14.190000000000005,
+          "weighted_proxy": 14.190000000000005,
+          "episodes": 2,
+          "mean_ms": 2.287475978325485
+        },
+        "rows": [
+          {
+            "tier": 5,
+            "map": "freedoom2.wad",
+            "map_name": "MAP07",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 1,
+            "unlocks": 0,
+            "kills": 1,
+            "damage": 106.0,
+            "coverage": 35,
+            "ticks": 2657,
+            "reward": -9.98699999999986,
+            "stuck": 0.008130081300813009,
+            "proxy": 4.640000000000001,
+            "mean_ms": 2.3568283870467184,
+            "max_ms": 9.319597999990492
+          },
+          {
+            "tier": 5,
+            "map": "freedoom2.wad",
+            "map_name": "MAP08",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 6,
+            "damage": 111.0,
+            "coverage": 56,
+            "ticks": 3132,
+            "reward": -9.595999999999913,
+            "stuck": 0.012328767123287671,
+            "proxy": 23.74000000000001,
+            "mean_ms": 2.2181235696042516,
+            "max_ms": 5.0368290000051275
+          }
+        ]
+      },
+      "seconds": 29.142049250000014,
+      "checkpoint_update": 55,
+      "score": 10.693181818181822
+    },
+    "original-ff": {
+      "procedural": {
+        "summary": {
+          "exit": 0.1,
+          "survival": 0.4,
+          "coverage": 22.4,
+          "kills": 0.6,
+          "keys": 0.0,
+          "doors": 0.0,
+          "unlocks": 0.0,
+          "damage": 71.4,
+          "proxy": 10.676000000000002,
+          "weighted_proxy": 1.0781818181818197,
+          "episodes": 10,
+          "mean_ms": 1.2418243507654205
+        },
+        "rows": [
+          {
+            "tier": 1,
+            "map": "diverse-dev-1-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 1,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 0.0,
+            "coverage": 48,
+            "ticks": 2401,
+            "reward": -7.602999999999888,
+            "stuck": 0.01592920353982301,
+            "proxy": 19.200000000000003,
+            "mean_ms": 1.4260581316669156,
+            "max_ms": 3.5518550000688265
+          },
+          {
+            "tier": 1,
+            "map": "diverse-dev-1-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 1,
+            "survival": 1,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 0.0,
+            "coverage": 26,
+            "ticks": 0,
+            "reward": 6.021000000000054,
+            "stuck": 0.020833333333333332,
+            "proxy": 112.4,
+            "mean_ms": 1.6121176845513316,
+            "max_ms": 3.6991299999726834
+          },
+          {
+            "tier": 2,
+            "map": "diverse-dev-2-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 102.0,
+            "coverage": 16,
+            "ticks": 455,
+            "reward": -5.089,
+            "stuck": 0.045871559633027525,
+            "proxy": -9.719999999999999,
+            "mean_ms": 1.0591355263165114,
+            "max_ms": 1.5841039999031636
+          },
+          {
+            "tier": 2,
+            "map": "diverse-dev-2-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 1,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 1,
+            "damage": 21.0,
+            "coverage": 35,
+            "ticks": 2401,
+            "reward": -7.151999999999887,
+            "stuck": 0.008849557522123894,
+            "proxy": 15.74,
+            "mean_ms": 1.1676709199982345,
+            "max_ms": 6.336428000054184
+          },
+          {
+            "tier": 3,
+            "map": "diverse-dev-3-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 1,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 1,
+            "damage": 33.0,
+            "coverage": 31,
+            "ticks": 2401,
+            "reward": -7.6549999999998875,
+            "stuck": 0.024734982332155476,
+            "proxy": 13.42,
+            "mean_ms": 1.099912626671274,
+            "max_ms": 3.5669430000098146
+          },
+          {
+            "tier": 3,
+            "map": "diverse-dev-3-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 114.0,
+            "coverage": 30,
+            "ticks": 1650,
+            "reward": -9.041999999999968,
+            "stuck": 0.020618556701030927,
+            "proxy": -4.84,
+            "mean_ms": 1.1048183317189657,
+            "max_ms": 3.0771350000122766
+          },
+          {
+            "tier": 4,
+            "map": "diverse-dev-4-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 105.0,
+            "coverage": 10,
+            "ticks": 1792,
+            "reward": -9.388999999999953,
+            "stuck": 0.02386634844868735,
+            "proxy": -12.3,
+            "mean_ms": 1.3788853839274497,
+            "max_ms": 3.517999999985477
+          },
+          {
+            "tier": 4,
+            "map": "diverse-dev-4-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 120.0,
+            "coverage": 7,
+            "ticks": 511,
+            "reward": -5.492000000000001,
+            "stuck": 0.03225806451612903,
+            "proxy": -14.399999999999999,
+            "mean_ms": 1.4073134687562217,
+            "max_ms": 3.3854429999564672
+          },
+          {
+            "tier": 5,
+            "map": "diverse-dev-5-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 2,
+            "damage": 111.0,
+            "coverage": 8,
+            "ticks": 550,
+            "reward": -4.099000000000001,
+            "stuck": 0.014925373134328358,
+            "proxy": -7.460000000000001,
+            "mean_ms": 1.1674113115986984,
+            "max_ms": 1.7414139999800682
+          },
+          {
+            "tier": 5,
+            "map": "diverse-dev-5-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 2,
+            "damage": 108.0,
+            "coverage": 13,
+            "ticks": 784,
+            "reward": -4.9060000000000015,
+            "stuck": 0.031914893617021274,
+            "proxy": -5.28,
+            "mean_ms": 0.9949201224486035,
+            "max_ms": 1.7876819999855798
+          }
+        ],
+        "paired_delta": {
+          "exit": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "survival": {
+            "mean": 0.1,
+            "bootstrap_95": [
+              -0.2,
+              0.4
+            ]
+          },
+          "coverage": {
+            "mean": -3.3,
+            "bootstrap_95": [
+              -12.8,
+              5.4
+            ]
+          },
+          "kills": {
+            "mean": 0.1,
+            "bootstrap_95": [
+              -0.2,
+              0.4
+            ]
+          },
+          "keys": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "doors": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlocks": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "damage": {
+            "mean": -2.4,
+            "bootstrap_95": [
+              -30.0075,
+              26.10749999999996
+            ]
+          },
+          "proxy": {
+            "mean": 0.12400000000000055,
+            "bootstrap_95": [
+              -8.15705,
+              8.973249999999993
+            ]
+          }
+        }
+      },
+      "freedoom": {
+        "summary": {
+          "exit": 0.0,
+          "survival": 0.0,
+          "coverage": 32.0,
+          "kills": 2.5,
+          "keys": 0.0,
+          "doors": 0.5,
+          "unlocks": 0.0,
+          "damage": 107.0,
+          "proxy": 5.880000000000001,
+          "weighted_proxy": 5.880000000000001,
+          "episodes": 2,
+          "mean_ms": 1.2701866953443806
+        },
+        "rows": [
+          {
+            "tier": 5,
+            "map": "freedoom2.wad",
+            "map_name": "MAP07",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 1,
+            "unlocks": 0,
+            "kills": 2,
+            "damage": 109.0,
+            "coverage": 30,
+            "ticks": 2048,
+            "reward": -7.673999999999926,
+            "stuck": 0.01875,
+            "proxy": 5.460000000000001,
+            "mean_ms": 1.2763734589837927,
+            "max_ms": 2.5752199999260483
+          },
+          {
+            "tier": 5,
+            "map": "freedoom2.wad",
+            "map_name": "MAP08",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 3,
+            "damage": 105.0,
+            "coverage": 34,
+            "ticks": 819,
+            "reward": -4.179000000000002,
+            "stuck": 0.010256410256410256,
+            "proxy": 6.300000000000001,
+            "mean_ms": 1.2639999317049686,
+            "max_ms": 3.091863999998168
+          }
+        ],
+        "paired_delta": {
+          "exit": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "survival": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "coverage": {
+            "mean": -13.5,
+            "bootstrap_95": [
+              -22.0,
+              -5.0
+            ]
+          },
+          "kills": {
+            "mean": -1.0,
+            "bootstrap_95": [
+              -3.0,
+              1.0
+            ]
+          },
+          "keys": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "doors": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlocks": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "damage": {
+            "mean": -1.5,
+            "bootstrap_95": [
+              -6.0,
+              3.0
+            ]
+          },
+          "proxy": {
+            "mean": -8.310000000000004,
+            "bootstrap_95": [
+              -17.44000000000001,
+              0.8200000000000003
+            ]
+          }
+        }
+      },
+      "seconds": 19.7590544520001,
+      "checkpoint_update": 55,
+      "score": 4.199363636363637
+    },
+    "targeted-legacy": {
+      "procedural": {
+        "summary": {
+          "exit": 0.1,
+          "survival": 0.3,
+          "coverage": 28.0,
+          "kills": 0.4,
+          "keys": 0.1,
+          "doors": 0.1,
+          "unlocks": 0.0,
+          "damage": 82.8,
+          "proxy": 10.672000000000002,
+          "weighted_proxy": 6.205454545454547,
+          "episodes": 10,
+          "mean_ms": 1.0392250095683886
+        },
+        "rows": [
+          {
+            "tier": 1,
+            "map": "diverse-dev-1-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 1,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 0.0,
+            "coverage": 48,
+            "ticks": 2401,
+            "reward": -7.648999999999887,
+            "stuck": 0.019197207678883072,
+            "proxy": 19.200000000000003,
+            "mean_ms": 1.1220555716666543,
+            "max_ms": 5.442296000069291
+          },
+          {
+            "tier": 1,
+            "map": "diverse-dev-1-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 1,
+            "survival": 1,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 0.0,
+            "coverage": 36,
+            "ticks": 0,
+            "reward": 4.5350000000001005,
+            "stuck": 0.027422303473491772,
+            "proxy": 116.4,
+            "mean_ms": 1.05843183071165,
+            "max_ms": 3.310961000011048
+          },
+          {
+            "tier": 2,
+            "map": "diverse-dev-2-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 105.0,
+            "coverage": 15,
+            "ticks": 592,
+            "reward": -5.690000000000001,
+            "stuck": 0.0625,
+            "proxy": -10.3,
+            "mean_ms": 0.9578751148653184,
+            "max_ms": 1.5570809999871926
+          },
+          {
+            "tier": 2,
+            "map": "diverse-dev-2-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 105.0,
+            "coverage": 11,
+            "ticks": 745,
+            "reward": -5.979000000000002,
+            "stuck": 0.022222222222222223,
+            "proxy": -11.899999999999999,
+            "mean_ms": 1.035109709676519,
+            "max_ms": 2.215266000007432
+          },
+          {
+            "tier": 3,
+            "map": "diverse-dev-3-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 102.0,
+            "coverage": 9,
+            "ticks": 502,
+            "reward": -5.260000000000002,
+            "stuck": 0.04878048780487805,
+            "proxy": -12.52,
+            "mean_ms": 0.9605445000024774,
+            "max_ms": 1.4772920000041267
+          },
+          {
+            "tier": 3,
+            "map": "diverse-dev-3-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 108.0,
+            "coverage": 19,
+            "ticks": 1494,
+            "reward": -8.408999999999985,
+            "stuck": 0.019830028328611898,
+            "proxy": -8.879999999999999,
+            "mean_ms": 0.9412331123040861,
+            "max_ms": 1.838780000070983
+          },
+          {
+            "tier": 4,
+            "map": "diverse-dev-4-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 1,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 102.0,
+            "coverage": 31,
+            "ticks": 1430,
+            "reward": -6.406999999999992,
+            "stuck": 0.04411764705882353,
+            "proxy": 6.279999999999998,
+            "mean_ms": 1.0531843016723434,
+            "max_ms": 3.03040299991153
+          },
+          {
+            "tier": 4,
+            "map": "diverse-dev-4-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 102.0,
+            "coverage": 7,
+            "ticks": 404,
+            "reward": -4.968000000000001,
+            "stuck": 0.061224489795918366,
+            "proxy": -13.32,
+            "mean_ms": 1.0116387623660972,
+            "max_ms": 1.5799469999819848
+          },
+          {
+            "tier": 5,
+            "map": "diverse-dev-5-0.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 1,
+            "damage": 111.0,
+            "coverage": 10,
+            "ticks": 496,
+            "reward": -4.686000000000001,
+            "stuck": 0.04132231404958678,
+            "proxy": -9.66,
+            "mean_ms": 0.9753034274166889,
+            "max_ms": 2.3200350000252
+          },
+          {
+            "tier": 5,
+            "map": "diverse-dev-5-1.wad",
+            "map_name": "MAP01",
+            "seed": 41,
+            "exit": 0,
+            "survival": 1,
+            "keys": 0,
+            "doors": 1,
+            "unlocks": 0,
+            "kills": 3,
+            "damage": 93.0,
+            "coverage": 94,
+            "ticks": 2401,
+            "reward": -6.326999999999887,
+            "stuck": 0.010452961672473868,
+            "proxy": 31.42,
+            "mean_ms": 1.2768737650020512,
+            "max_ms": 4.268206000006103
+          }
+        ],
+        "paired_delta": {
+          "exit": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "survival": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              -0.3,
+              0.3
+            ]
+          },
+          "coverage": {
+            "mean": 2.3,
+            "bootstrap_95": [
+              -5.8,
+              13.202499999999986
+            ]
+          },
+          "kills": {
+            "mean": -0.1,
+            "bootstrap_95": [
+              -0.4,
+              0.2
+            ]
+          },
+          "keys": {
+            "mean": 0.1,
+            "bootstrap_95": [
+              0.0,
+              0.3
+            ]
+          },
+          "doors": {
+            "mean": 0.1,
+            "bootstrap_95": [
+              0.0,
+              0.3
+            ]
+          },
+          "unlocks": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "damage": {
+            "mean": 9.0,
+            "bootstrap_95": [
+              -2.7,
+              30.3
+            ]
+          },
+          "proxy": {
+            "mean": 0.12000000000000063,
+            "bootstrap_95": [
+              -3.3200499999999993,
+              5.380549999999998
+            ]
+          }
+        }
+      },
+      "freedoom": {
+        "summary": {
+          "exit": 0.0,
+          "survival": 0.5,
+          "coverage": 51.0,
+          "kills": 4.5,
+          "keys": 0.0,
+          "doors": 0.0,
+          "unlocks": 0.0,
+          "damage": 51.0,
+          "proxy": 24.840000000000003,
+          "weighted_proxy": 24.840000000000003,
+          "episodes": 2,
+          "mean_ms": 1.2695782319844584
+        },
+        "rows": [
+          {
+            "tier": 5,
+            "map": "freedoom2.wad",
+            "map_name": "MAP07",
+            "seed": 41,
+            "exit": 0,
+            "survival": 1,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 0,
+            "damage": 0.0,
+            "coverage": 37,
+            "ticks": 4201,
+            "reward": -13.108000000000034,
+            "stuck": 0.028028028028028028,
+            "proxy": 14.8,
+            "mean_ms": 1.246194986666372,
+            "max_ms": 7.782430000020213
+          },
+          {
+            "tier": 5,
+            "map": "freedoom2.wad",
+            "map_name": "MAP08",
+            "seed": 41,
+            "exit": 0,
+            "survival": 0,
+            "keys": 0,
+            "doors": 0,
+            "unlocks": 0,
+            "kills": 9,
+            "damage": 102.0,
+            "coverage": 65,
+            "ticks": 3260,
+            "reward": -7.859999999999926,
+            "stuck": 0.010309278350515464,
+            "proxy": 34.88,
+            "mean_ms": 1.2929614773025448,
+            "max_ms": 3.005207999990489
+          }
+        ],
+        "paired_delta": {
+          "exit": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "survival": {
+            "mean": 0.5,
+            "bootstrap_95": [
+              0.0,
+              1.0
+            ]
+          },
+          "coverage": {
+            "mean": 5.5,
+            "bootstrap_95": [
+              2.0,
+              9.0
+            ]
+          },
+          "kills": {
+            "mean": 1.0,
+            "bootstrap_95": [
+              -1.0,
+              3.0
+            ]
+          },
+          "keys": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "doors": {
+            "mean": -0.5,
+            "bootstrap_95": [
+              -1.0,
+              0.0
+            ]
+          },
+          "unlocks": {
+            "mean": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "damage": {
+            "mean": -57.5,
+            "bootstrap_95": [
+              -106.0,
+              -9.0
+            ]
+          },
+          "proxy": {
+            "mean": 10.649999999999997,
+            "bootstrap_95": [
+              10.16,
+              11.139999999999993
+            ]
+          }
+        }
+      },
+      "seconds": 25.72709354299991,
+      "checkpoint_update": 12,
+      "score": 18.317909090909097
+    }
+  }
+}

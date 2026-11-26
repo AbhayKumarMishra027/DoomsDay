@@ -20,12 +20,16 @@ class RewardConfig:
     novelty: float = 0.24
     novelty_cap: int = 50
     progress: float = 0.7
+    revisit: float = 0.0
+    blind_attack: float = 0.0
+    weapon_switch: float = 0.0
 
 
 class Episode:
     def __init__(self, initial, observation, goals=None):
         self.before = initial
         self.vitals = observation["vitals"]
+        self.entities = observation["visible_entities"]
         self.cells = {self.cell(initial)}
         self.doors = set()
         self.goals = goals
@@ -42,6 +46,7 @@ class Episode:
 
     def step(self, state, observation, buttons, config, novelty_scale):
         cell = self.cell(state)
+        revisit = cell != self.cell(self.before) and cell in self.cells
         novel = cell not in self.cells and len(self.cells) <= config.novelty_cap
         self.cells.add(cell)
         moved = np.hypot(state["x"] - self.before["x"], state["y"] - self.before["y"])
@@ -68,6 +73,7 @@ class Episode:
         unlock = sum(locks[i] != 0 for i in openings)
         vitals = observation["vitals"]
         ammo = float(np.maximum(self.vitals[4:8] - vitals[4:8], 0).sum())
+        enemy = self.entities["mask"].astype(bool) & np.isin(self.entities["entity_type"], (1, 2, 3))
         terms = dict(
             exit=config.exit * state["exit_reached"], death=config.death * state["dead"],
             key=config.key * float((state["keys"] > self.before["keys"]).sum()),
@@ -78,10 +84,14 @@ class Episode:
             stuck=config.stuck * stuck, ammo=config.ammo * ammo,
             novelty=config.novelty * novelty_scale * novel,
             progress=progress,
+            revisit=config.revisit * revisit,
+            blind_attack=config.blind_attack * bool(buttons[6] and not enemy.any()),
+            weapon_switch=config.weapon_switch * bool(buttons[8]),
         )
         for name, value in terms.items():
             self.totals[name] = self.totals.get(name, 0.0) + float(value)
         self.before, self.vitals = state, vitals
+        self.entities = observation["visible_entities"]
         return float(sum(terms.values()))
 
     def metrics(self):

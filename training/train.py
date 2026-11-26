@@ -37,8 +37,10 @@ def gae(reward, value, next_value, boundary, gamma=.995, lam=.95):
 
 
 class RolloutEnv:
-    def __init__(self, maps, rng, reward_config):
-        self.maps, self.rng, self.level = maps, rng, 1
+    def __init__(self, maps, rng, reward_config, start_stage=1, ticks=None, combat_mix=0.0):
+        self.maps, self.rng, self.level = maps, rng, start_stage
+        self.ticks = ticks
+        self.combat_mix = combat_mix
         self.reward_config = reward_config
         self.env = None
         self.path = None
@@ -46,14 +48,19 @@ class RolloutEnv:
 
     def restart(self):
         tier = self.level if self.rng.random() < .7 else self.rng.randint(1, self.level)
-        path = self.rng.choice(self.maps[tier])
-        if self.path != path:
+        if self.combat_mix and self.level >= 2 and self.rng.random() < self.combat_mix:
+            tier = 2
+        scenario = self.rng.choice(self.maps[tier])
+        path, map_name = (scenario, "MAP01") if isinstance(scenario, Path) else scenario
+        if self.path != path or self.map_name != map_name:
             if self.env is not None:
                 self.env.close()
-            self.env = make_env(path, episode_ticks=700 if tier < 3 else 1400, render_buffers=False)
-            self.path = path
+            self.env = make_env(path, map_name, episode_ticks=self.ticks or (700 if tier < 3 else 1400),
+                                render_buffers=False)
+            self.path, self.map_name = path, map_name
         self.obs, _ = self.env.reset(seed=self.rng.randrange(2**30))
-        goals = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+        sidecar = path.with_suffix(".json")
+        goals = json.loads(sidecar.read_text(encoding="utf-8")) if sidecar.is_file() else None
         self.episode = Episode(self.env.privileged_state(), self.obs, goals)
 
     def step(self, action, novelty):
@@ -64,10 +71,10 @@ class RolloutEnv:
 
 
 @torch.inference_mode()
-def evaluate(policy, device, maps, seeds=(41, ), temperature=0.0, selection=False):
+def evaluate(policy, device, maps, seeds=(41, ), temperature=0.0, selection=False, ticks_override=None):
     rows = []
     for tier, path, *map_name in maps:
-        ticks = (700 if tier < 3 else 1400) if selection else 2100
+        ticks = ticks_override or ((700 if tier < 3 else 1400) if selection else 2100)
         env = make_env(path, *(map_name or ["MAP01"]), episode_ticks=ticks, render_buffers=False)
         try:
             for seed in seeds:
@@ -184,14 +191,28 @@ def main():
     parser.add_argument("--no-novelty", action="store_true")
     parser.add_argument("--reward-config", type=Path, help="JSON object overriding RewardConfig fields")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--init-weights", type=Path)
+    parser.add_argument("--start-stage", type=int, choices=range(1, 6), default=1)
+    parser.add_argument("--episode-ticks", type=int)
+    parser.add_argument("--learning-rate", type=float, default=3e-4)
+    parser.add_argument("--maps", choices=("legacy", "diverse"), default="legacy")
+    parser.add_argument("--combat-mix", type=float, default=0)
+    parser.add_argument("--absolute-stage-schedule", action="store_true",
+                        help="Replay the original stage/5 advancement schedule")
     parser.add_argument("--run", type=Path, default=ROOT / "runs" / "main")
-    parser.add_argument("--weights", type=Path, default=WEIGHTS)
+    parser.add_argument("--weights", type=Path, help="Candidate output (defaults to --run/best.pt)")
     args = parser.parse_args()
+    args.weights = args.weights or args.run / "best.pt"
+    if args.weights.resolve() == WEIGHTS.resolve():
+        parser.error("train to a candidate path first; the deployed checkpoint is reserved")
     if min(args.updates, args.steps, args.sequence, args.envs, args.eval_every, args.epochs) < 1 or args.steps % args.sequence:
         parser.error("positive budgets required, and --steps must be divisible by --sequence")
     stop = args.updates if args.stop_after is None else args.stop_after
     if not 1 <= stop <= args.updates or args.greedy_until < 0:
         parser.error("invalid stop or greedy selection update")
+    if ((args.resume and args.init_weights) or (args.episode_ticks is not None and args.episode_ticks < 4)
+            or not 0 <= args.combat_mix <= 1):
+        parser.error("invalid resume or episode budget")
     overrides = json.loads(args.reward_config.read_text(encoding="utf-8")) if args.reward_config else {}
     reward_config = RewardConfig(**overrides)
     torch.set_num_threads(1)
@@ -200,10 +221,15 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     architecture = dict(recurrent=not args.feedforward)
     policy = SpatialPolicy(**architecture).to(device)
-    optimizer = torch.optim.Adam(policy.parameters(), lr=3e-4, eps=1e-5)
+    optimizer = torch.optim.Adam(policy.parameters(), lr=args.learning_rate, eps=1e-5)
     last = args.run / "latest.pt"
     args.run.mkdir(parents=True, exist_ok=True)
-    best, start, stage = -float("inf"), 0, 1
+    best, start, stage = -float("inf"), 0, args.start_stage
+    if args.init_weights:
+        state = torch.load(args.init_weights, map_location="cpu", weights_only=True)
+        if state["architecture"] != architecture:
+            parser.error("initial checkpoint architecture does not match the run")
+        policy.load_state_dict(state["model"])
     if args.resume:
         state = torch.load(last, map_location="cpu", weights_only=True)
         if state["architecture"] != architecture:
@@ -219,21 +245,27 @@ def main():
         args={k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
         rewards=asdict(reward_config), device=str(device), architecture=architecture, resumed_from=start,
     ), indent=2), encoding="utf-8")
-    train_maps = dict((tier, []) for tier in range(1, 6))
-    for tier, path in scenarios("train", args.run / "maps"):
-        train_maps[tier].append(path)
-    holdout = list(scenarios("holdout", args.run / "maps"))
+    if args.maps == "diverse":
+        from training.diverse import curriculum, scenarios as diverse_scenarios
+
+        train_maps = curriculum(args.run / "maps")
+        holdout = list(diverse_scenarios("dev", args.run / "maps"))
+    else:
+        train_maps = {tier: [] for tier in range(1, 6)}
+        for tier, path in scenarios("train", args.run / "maps"):
+            train_maps[tier].append(path)
+        holdout = list(scenarios("holdout", args.run / "maps"))
     envs = []
     try:
         for _ in range(args.envs):
-            envs.append(RolloutEnv(train_maps, rng, reward_config))
+            envs.append(RolloutEnv(train_maps, rng, reward_config, stage, args.episode_ticks, args.combat_mix))
         previous = torch.zeros(args.envs, 9, device=device)
         hidden = policy.initial(args.envs, device)
         for index in range(start + 1, stop + 1):
             tick = time.perf_counter()
             progress = (index - 1) / args.updates
             novelty = 0 if args.no_novelty else 1 - .85 * progress
-            optimizer.param_groups[0]["lr"] = 3e-4 * (1 - .9 * progress)
+            optimizer.param_groups[0]["lr"] = args.learning_rate * (1 - .9 * progress)
             for env in envs:
                 env.level = stage
             with torch.no_grad():
@@ -250,7 +282,7 @@ def main():
                 temperatures = (0.0,) if index <= args.greedy_until else (0.0, 0.75)
                 for temperature in temperatures:
                     proxy, rows = evaluate(policy, device, holdout, temperature=temperature,
-                                           selection=True)
+                                           selection=True, ticks_override=args.episode_ticks)
                     candidates.append((proxy, temperature, rows))
                 proxy, temperature, rows = max(candidates, key=lambda row: row[0])
                 report.update(proxy=proxy, temperature=temperature, evaluation=rows,
@@ -260,8 +292,10 @@ def main():
                     save(args.weights, dict(model=policy.state_dict(), architecture=architecture,
                                             update=index, proxy=proxy, temperature=temperature))
                 current = [row for row in rows if row["tier"] == stage]
+                scheduled = (stage / 5 if args.absolute_stage_schedule else
+                             (stage - args.start_stage + 1) / (6 - args.start_stage))
                 if stage < 5 and (np.mean([row["exit"] for row in current]) >= .5
-                                  or index / args.updates >= stage / 5):
+                                  or index / args.updates >= scheduled):
                     stage += 1
             save(last, dict(model=policy.state_dict(), architecture=architecture, update=index,
                             optimizer=optimizer.state_dict(), best=best, stage=stage, rng=rng.getstate(),

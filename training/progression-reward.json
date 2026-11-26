@@ -1,0 +1,11 @@
+{
+  "progress": 0.0,
+  "time": -0.004,
+  "stuck": -0.015,
+  "novelty": 0.35,
+  "novelty_cap": 110,
+  "revisit": -0.012,
+  "blind_attack": -0.025,
+  "weapon_switch": -0.012,
+  "kill": 1.4
+}

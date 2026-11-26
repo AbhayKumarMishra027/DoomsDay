@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 
 from submission.policy import PolicyBlend, load_policy
-from training.maps import scenarios
+from training.maps import ROOT, scenarios
 from training.train import WEIGHTS, evaluate, save
 
 
@@ -15,9 +15,11 @@ def main():
     parser.add_argument("--recurrent", type=Path, required=True)
     parser.add_argument("--control", type=Path, required=True)
     parser.add_argument("--alternate", type=Path, required=True)
-    parser.add_argument("--output", type=Path, default=WEIGHTS)
+    parser.add_argument("--output", type=Path, default=ROOT / "runs" / "selection" / "best.pt")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
+    if args.output.resolve() == WEIGHTS.resolve():
+        parser.error("select to a candidate path first; the deployed checkpoint is reserved")
     torch.set_num_threads(1)
     device = torch.device("cpu")
     checkpoints = {

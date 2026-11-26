@@ -50,8 +50,8 @@ orientation, spawn heading, enemies and key placement. All splits share the same
 family. A separate benchmark can take public WADs with `--map path.wad#MAP02`.
 
 Training records reward components, exit rate, progression, combat, damage and grid coverage
-in `runs/main/metrics.jsonl`. The checkpoint with the best tier-weighted selection proxy
-is saved to `submission/weights/best.pt` alongside its action temperature. The candidate
+in `runs/main/metrics.jsonl`. The candidate with the best tier-weighted selection proxy
+is saved to `runs/main/best.pt` alongside its action temperature. The candidate
 decoders are greedy selection and seeded sampling from the learned distributions.
 Coverage counts 64-unit world cells in training
 and evaluation tooling only. The proxy is a local metric with exit as its largest term.
@@ -80,3 +80,6 @@ Across 20 final procedural episodes, the agent reached 4 exits, survived 15 epis
 collected 6 keys and unlocked 2 doors. Model-side CPU inference averaged 1.79 ms per
 decision. On 4 public Freedoom episodes, it reached 0 exits and averaged 2.25 kills.
 These runs show partial transfer. The hidden leaderboard score is unavailable.
+
+See [Freedoom progression experiments](docs/EXPERIMENTS.md) for the trajectory
+diagnosis, diverse map checks and paired checkpoint comparisons.
