@@ -1,88 +1,82 @@
-# devforge-doom-template
+# DoomsDay
 
-Starter template for **Yugaantar 2026 · DevForge — Track 1: "Can It Play DOOM?"**
+DoomsDay is a neural ViZDoom agent for Yugaantar DevForge Track 1. It combines a circular
+ray encoder, masked entity attention, and a 96-unit GRU. It learns from game interaction
+using custom PPO and deploys an observation-only policy with a nine-button output.
 
-> For decades, *"Can it run DOOM?"* was the ultimate hardware test. Now: **can your neural network
-> actually play DOOM?** Train an agent that plays unseen levels **zero-shot**: survive ambushes,
-> navigate multi-room layouts, find keycards, unlock doors and reach the exit.
+## Run
 
-No dataset is provided. Your agent learns by interacting with the engine.
+Use Python 3.13 and Git LFS. Linux is recommended for the official validator and its
+CPU affinity and peak-RAM measurements.
 
-## Quickstart
-
-1. Click **"Use this template"** on GitHub to create your team's (public) repository.
-2. Set up the environment (Python 3.13, [uv](https://docs.astral.sh/uv/)):
-
-   ```bash
-   uv sync                 # installs vizdoom, gymnasium and the official wrapper (env/) in editable mode
-   uv run python validate.py
-   ```
-
-   Or use the official image, which is exactly what the scorer runs:
-
-   ```bash
-   docker build -t devforge-doom .            # or: docker pull <official image tag, announced>
-   python validate.py --docker --image devforge-doom   # installs requirements.txt, then runs sandboxed like the scorer
-   ```
-
-3. Replace the random baseline in `submission/agent.py` with your trained agent.
-4. Put weights in `submission/weights/` (Git LFS) and training code in `training/`.
-5. Run `python validate.py --docker` and submit your repo URL.
-
-**Platforms:** Linux (x86-64/ARM), macOS on Apple Silicon (macOS 15+) and Windows (x86-64) all
-work with `uv sync` and `validate.py`. Intel Macs have no `vizdoom` 1.3.3 wheel: use Docker or a
-Linux machine. Evaluation runs on Linux, so `validate.py --docker` is the closest check.
-
-## Repository layout
-
-```
-env/                  official ViZDoom Gymnasium wrapper (doom_env): spaces, sensors, protocol, limits
-maps/                 one small test map (NOT an evaluation map); bring your own for training
-submission/agent.py   your DoomAgent: the evaluation entry point
-submission/weights/   model weights (Git LFS)
-training/             your training pipeline
-validate.py           run before submitting
-tests/                tests for the wrapper and validator (uv run pytest)
-docs/                 contract, rules, submission guide, evaluation details
+```sh
+git lfs install
+git lfs pull
+uv sync --python 3.13
+uv run python validate.py --device cpu
+uv run pytest -q
 ```
 
-## Using the environment
+For CPU-only Linux without the CUDA packages from the default PyTorch index:
 
-```python
-from doom_env import make_env
-
-env = make_env("maps/two_rooms.wad")     # test map; use your own maps for training
-obs, info = env.reset(seed=0)
-obs, reward, terminated, truncated, info = env.step(env.action_space.sample())
+```sh
+uv venv --python 3.13
+uv pip install --index https://download.pytorch.org/whl/cpu torch==2.15.0
+uv pip install -e ./env pytest
+.venv/bin/python validate.py --device cpu
 ```
 
-Observations are a dict of `rgb`, `depth`, `vitals`, `rays` and `visible_entities`, all
-ego-centric and partially observable. See [docs/CONTRACT.md](docs/CONTRACT.md).
-The wrapper's `reward` is a basic default for convenience. Shape your own reward for training.
+The organizer's image can also be used with `python validate.py --docker` on a host where
+Docker and the official image are available. The submission adds no runtime packages to that image.
 
-**Compute tip:** training only on raw pixels is expensive. The `rays`, `visible_entities` and
-`vitals` signals run thousands of steps per second on a CPU. Hybrid pixel + spatial models are welcome.
+## Train and evaluate
 
-## Hardware at evaluation
+```sh
+uv run python -m training.train --updates 100 --eval-every 5
+uv run python -m training.train --updates 200 --eval-every 5 --resume
+uv run python -m training.benchmark --output runs/test.json
+```
 
-One NVIDIA **RTX 3090 (24 GB)** shared between evaluation workers. Each agent gets **2 GB VRAM,
-8 GB RAM and 1 CPU thread**, so keep models compact and inference fast
-(see [hardware](docs/EVALUATION.md#hardware) and [timeouts](docs/EVALUATION.md#timeouts)).
-`validate.py` runs your agent under the same CPU/RAM limits and reports GPU memory.
+Pass `--run` and `--weights` to isolate experiments, and pass `--weights` to the benchmark
+to inspect a specific checkpoint. `--feedforward` removes the GRU and `--no-novelty` disables
+the training-only coverage bonus. `--reward-config` accepts a JSON object with overrides for
+the fields in `training/rewards.py`. Resume restores parameters, optimizer, curriculum and RNG
+state, and starts fresh engine episodes. The `--updates` horizon controls the learning-rate
+schedule, so extending it changes the schedule. CUDA is selected automatically when available.
 
-## Documentation
+The curriculum generates 20 training maps across five stages. Selection uses 10 separately
+seeded maps and the final benchmark uses a third split. Maps vary by room count, size,
+orientation, spawn heading, enemies and key placement. All splits share the same procedural
+family. A separate benchmark can take public WADs with `--map path.wad#MAP02`.
 
-| Doc | What's inside |
-| --- | --- |
-| [docs/CONTRACT.md](docs/CONTRACT.md) | Observation/action spaces and the `DoomAgent` interface |
-| [docs/RULES.md](docs/RULES.md) | Ground rules: what's allowed, what gets you disqualified |
-| [docs/SUBMISSION.md](docs/SUBMISSION.md) | Submission checklist, Git LFS, 1 GB limit, `requirements.txt` |
-| [docs/EVALUATION.md](docs/EVALUATION.md) | Map tiers, scoring categories, timeouts, replays |
+Training records reward components, exit rate, progression, combat, damage and grid coverage
+in `runs/main/metrics.jsonl`. The checkpoint with the best tier-weighted selection proxy
+is saved to `submission/weights/best.pt` alongside its action temperature. The candidate
+decoders are greedy selection and seeded sampling from the learned distributions.
+Coverage counts 64-unit world cells in training
+and evaluation tooling only. The proxy is a local metric with exit as its largest term.
+The organizer's hidden weights and maps are unavailable.
 
-## Rules in one minute
+## Repository
 
-- Actions must come from **trained neural parameters**: no rule trees, no `A*`/Dijkstra, no `atan2` aimbots,
-  no unmodified off-the-shelf SB3.
-- Change anything you want **during training**. Evaluation uses the **vanilla engine**, the
-  official wrapper and **unseen maps**.
-- Create the repo during the hackathon. Libraries are fine; the core architecture and training must be yours.
+- `submission/` contains the neural policy, entry point and LFS checkpoint.
+- `training/` contains the generator, reward code, PPO and evaluation commands.
+- `env/`, `validate.py` and `docs/CONTRACT.md` come from the organizer's initial implementation.
+- `docs/JURY.md` covers architecture trade-offs and a beginner Hinglish walkthrough.
+- `docs/project-brief.pdf` and `docs/benchmark.json` contain the submission brief and measured benchmark.
+- `docs/selection.json` and `docs/training-runs/` contain checkpoint comparisons and training logs.
+
+The policy consumes local spatial telemetry. The GRU summarizes preceding observations and
+button presses. Its state is zeroed before each map. It has no explicit world map, navigation
+script, or engine access. Training uses vanilla engine dynamics with custom maps.
+
+## Measured Results
+
+Three runs each collected 46,080 decisions. The submission blends 25% recurrent logits
+with 75% feedforward logits. It was the strongest recurrent candidate on the development
+proxy (35.56), below the feedforward-only control (37.88).
+
+Across 20 final procedural episodes, the agent reached 4 exits, survived 15 episodes,
+collected 6 keys and unlocked 2 doors. Model-side CPU inference averaged 1.79 ms per
+decision. On 4 public Freedoom episodes, it reached 0 exits and averaged 2.25 kills.
+These runs show partial transfer. The hidden leaderboard score is unavailable.

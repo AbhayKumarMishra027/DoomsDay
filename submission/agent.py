@@ -1,29 +1,35 @@
-"""Evaluation entry point. The scorer instantiates DoomAgent from this file.
-
-Contract: docs/CONTRACT.md §6. This baseline acts randomly. Replace it with your trained agent.
-"""
-
-from __future__ import annotations
-
+"""Official read-only neural inference entry point."""
 from pathlib import Path
 
 import numpy as np
+import torch
 
-SUBMISSION_DIR = Path(__file__).resolve().parent
-WEIGHTS_DIR = SUBMISSION_DIR / "weights"
+from submission.policy import choose, decode, load_policy, pack
+
+WEIGHTS = Path(__file__).parent / "weights" / "best.pt"
 
 
 class DoomAgent:
-    def __init__(self, observation_space, action_space, device: str):
-        """Called once. Load weights here (e.g. from WEIGHTS_DIR) onto `device` ("cuda" or "cpu")."""
-        self.observation_space = observation_space
-        self.action_space = action_space
-        self.device = device
-        self.rng = np.random.default_rng(0)
+    def __init__(self, observation_space, action_space, device):
+        if action_space.shape != (9,):
+            raise ValueError("Expected MultiBinary(9)")
+        torch.set_num_threads(1)
+        self.device = torch.device(device)
+        checkpoint = torch.load(WEIGHTS, map_location="cpu", weights_only=True)
+        self.policy = load_policy(checkpoint).to(self.device)
+        self.temperature = checkpoint.get("temperature", 0.0)
+        self.generator = torch.Generator(device=self.device)
+        self.reset()
 
-    def reset(self) -> None:
-        """Called before every map. Clear recurrent state, memory buffers and trackers here."""
+    def reset(self):
+        self.generator.manual_seed(1729)
+        self.hidden = self.policy.initial(1, self.device)
+        self.previous = torch.zeros(1, 9, device=self.device)
 
-    def act(self, observation: dict) -> np.ndarray:
-        """Return a MultiBinary action: int array of shape action_space.shape with values in {0, 1}."""
-        return self.rng.integers(0, 2, size=self.action_space.shape, dtype=np.int8)
+    @torch.inference_mode()
+    def act(self, observation):
+        logits, _, self.hidden = self.policy(
+            pack([observation], self.device), self.previous, self.hidden
+        )
+        self.previous = decode(choose(logits, self.temperature, self.generator))
+        return self.previous[0].cpu().numpy().astype(np.int8)

@@ -48,7 +48,7 @@ python validate.py                 # quick check in your local environment
 python validate.py --docker        # same checks inside the official image (recommended)
 ```
 
-Until the official image tag is announced, build it from this repository:
+If the official image is unavailable, use the Dockerfile in an upstream starter checkout:
 `docker build -t devforge-doom .`, then `python validate.py --docker --image devforge-doom`
 (`--docker` also picks up a local `devforge-doom` image by itself).
 
