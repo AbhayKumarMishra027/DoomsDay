@@ -6,7 +6,7 @@ import torch
 
 from submission.policy import choose, decode, load_policy, pack
 
-WEIGHTS = Path(__file__).parent / "weights" / "best.pt"
+WEIGHTS = Path(__file__).parent / "weights" / "imitation-v1.pt"
 
 
 class DoomAgent:
