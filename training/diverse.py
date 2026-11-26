@@ -41,11 +41,12 @@ def reachable(start, rooms):
     return seen
 
 
-def layout(split, tier, seed, index):
+def layout(split, tier, seed, index, shape=None):
     rng = random.Random(seed)
-    shape = FAMILIES[split][index % len(FAMILIES[split])]
+    custom = shape is not None
+    shape = shape or FAMILIES[split][index % len(FAMILIES[split])]
     rooms = {(x, y) for y, row in enumerate(shape) for x, char in enumerate(row) if char == "#"}
-    if tier == 2 and split == "train":
+    if tier == 2 and split == "train" and not custom:
         rooms = {(0, 0), (1, 0), (0, 1), (1, 1)}
     spawn = rng.choice(sorted(r for r in rooms if r[0] <= min(x for x, _ in rooms) + 1))
     east = max(x for x, _ in rooms)
@@ -58,6 +59,11 @@ def layout(split, tier, seed, index):
     key = None
     if locked:
         available = sorted(rooms - {spawn, attach})
+        if custom:
+            ends = [room for room in available if sum(n in rooms for n in neighbors(room)) == 1]
+            if not ends:
+                raise ValueError("Exploration key requires a detour into a dead end")
+            available = ends
         key = rng.choice(available)
     elif tier == 5:
         locations = [(room, side) for room in sorted(rooms - {spawn, attach})

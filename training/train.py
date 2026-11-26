@@ -195,7 +195,8 @@ def main():
     parser.add_argument("--start-stage", type=int, choices=range(1, 6), default=1)
     parser.add_argument("--episode-ticks", type=int)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
-    parser.add_argument("--maps", choices=("legacy", "diverse"), default="legacy")
+    parser.add_argument("--maps", choices=("legacy", "diverse", "exploration"), default="legacy")
+    parser.add_argument("--visit-memory", action="store_true")
     parser.add_argument("--combat-mix", type=float, default=0)
     parser.add_argument("--absolute-stage-schedule", action="store_true",
                         help="Replay the original stage/5 advancement schedule")
@@ -220,6 +221,8 @@ def main():
     rng = random.Random(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     architecture = dict(recurrent=not args.feedforward)
+    if args.visit_memory:
+        architecture["visit_memory"] = True
     policy = SpatialPolicy(**architecture).to(device)
     optimizer = torch.optim.Adam(policy.parameters(), lr=args.learning_rate, eps=1e-5)
     last = args.run / "latest.pt"
@@ -227,9 +230,16 @@ def main():
     best, start, stage = -float("inf"), 0, args.start_stage
     if args.init_weights:
         state = torch.load(args.init_weights, map_location="cpu", weights_only=True)
-        if state["architecture"] != architecture:
+        source_architecture = state["architecture"]
+        graft = args.visit_memory and source_architecture == {"recurrent": not args.feedforward}
+        if source_architecture != architecture and not graft:
             parser.error("initial checkpoint architecture does not match the run")
-        policy.load_state_dict(state["model"])
+        missing, unexpected = policy.load_state_dict(state["model"], strict=not graft)
+        if graft and (unexpected or set(missing) != {
+            "visit_metric", "visit_context.0.weight", "visit_context.0.bias",
+            "visit_context.2.weight", "visit_context.2.bias",
+        }):
+            parser.error("visit memory graft produced incompatible parameters")
     if args.resume:
         state = torch.load(last, map_location="cpu", weights_only=True)
         if state["architecture"] != architecture:
@@ -245,9 +255,11 @@ def main():
         args={k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
         rewards=asdict(reward_config), device=str(device), architecture=architecture, resumed_from=start,
     ), indent=2), encoding="utf-8")
-    if args.maps == "diverse":
+    if args.maps in ("diverse", "exploration"):
         from training.diverse import curriculum, scenarios as diverse_scenarios
 
+        if args.maps == "exploration":
+            from training.exploration_maps import curriculum
         train_maps = curriculum(args.run / "maps")
         holdout = list(diverse_scenarios("dev", args.run / "maps"))
     else:

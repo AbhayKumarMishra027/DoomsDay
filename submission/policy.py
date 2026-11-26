@@ -6,6 +6,9 @@ from torch.nn import functional as F
 from torch.distributions import Categorical
 
 HEAD_SIZES = (3, 3, 3, 2, 2, 2)
+VISIT_SLOTS = 24
+VISIT_FEATURES = 21
+VISIT_STRIDE = 8
 
 
 def pack(observations, device):
@@ -46,9 +49,10 @@ def choose(logits, temperature, generator):
 
 
 class SpatialPolicy(nn.Module):
-    def __init__(self, recurrent=True):
+    def __init__(self, recurrent=True, visit_memory=False):
         super().__init__()
         self.recurrent = recurrent
+        self.visit_memory = visit_memory
         self.ray_type = nn.Embedding(6, 4)
         self.rays = nn.Sequential(
             nn.Conv1d(5, 16, 5, stride=2, padding=2, padding_mode="circular"),
@@ -65,11 +69,24 @@ class SpatialPolicy(nn.Module):
         self.gru = nn.GRUCell(96, 96) if recurrent else None
         self.actor = nn.Linear(96, sum(HEAD_SIZES))
         self.critic = nn.Linear(96, 1)
+        if visit_memory:
+            self.visit_metric = nn.Parameter(torch.zeros(VISIT_FEATURES))
+            self.visit_context = nn.Sequential(nn.Linear(9, 32), nn.SiLU(), nn.Linear(32, 96))
+            nn.init.zeros_(self.visit_context[-1].weight)
+            nn.init.zeros_(self.visit_context[-1].bias)
         nn.init.orthogonal_(self.actor.weight, gain=0.01)
         nn.init.zeros_(self.actor.bias)
 
     def initial(self, batch, device):
-        return torch.zeros(batch, 96, device=device)
+        size = 96 + (VISIT_SLOTS * VISIT_FEATURES + 1 if self.visit_memory else 0)
+        return torch.zeros(batch, size, device=device)
+
+    @staticmethod
+    def describe_place(distance, hits):
+        # Circular Fourier magnitudes are invariant to a cyclic shift of the rays.
+        groups = torch.stack((distance, ((hits == 2) | (hits == 3)).float(),
+                              (hits == 1).float()), dim=1)
+        return torch.fft.rfft(groups, dim=-1).abs()[..., :7].flatten(1) / distance.shape[-1]
 
     def encode(self, observations):
         distance, hits, features, types, mask, vitals = observations
@@ -85,13 +102,40 @@ class SpatialPolicy(nn.Module):
         scores = (entities * query).sum(-1, keepdim=True) / 32 ** 0.5
         weights = torch.softmax(scores.masked_fill(~valid, -1e4), dim=1) * valid
         entity_summary = (weights * entities).sum(1)
-        return torch.cat((spatial, entity_summary, vitals), -1)
+        encoded = torch.cat((spatial, entity_summary, vitals), -1)
+        if self.visit_memory:
+            return torch.cat((encoded, self.describe_place(distance, hits)), -1)
+        return encoded
+
+    def visit(self, descriptor, hidden):
+        history = hidden[:, 96:-1].reshape(-1, VISIT_SLOTS, VISIT_FEATURES)
+        count = hidden[:, -1:]
+        indices = torch.arange(VISIT_SLOTS, device=hidden.device)
+        valid = indices < ((count + VISIT_STRIDE - 1) // VISIT_STRIDE)
+        distance = ((history - descriptor[:, None]).square() *
+                    F.softplus(self.visit_metric)).sum(-1)
+        similarity = torch.exp(-24 * distance)
+        stats = []
+        for start, end in ((0, 4), (4, 12), (12, VISIT_SLOTS)):
+            matched = similarity[:, start:end] * valid[:, start:end]
+            stats.extend((matched.amax(1), matched.sum(1) / valid[:, start:end].sum(1).clamp_min(1),
+                          valid[:, start:end].float().mean(1)))
+        context = self.visit_context(torch.stack(stats, dim=-1))
+        inserted = torch.cat((descriptor[:, None], history[:, :-1]), dim=1)
+        history = torch.where((count % VISIT_STRIDE == 0)[:, :, None], inserted, history)
+        return context, torch.cat((history.flatten(1), count + 1), -1)
 
     def step_encoded(self, encoded, previous, hidden):
+        if self.visit_memory:
+            encoded, descriptor = encoded.split((120, VISIT_FEATURES), -1)
+            context, history = self.visit(descriptor, hidden)
         latent = self.fuse(torch.cat((encoded, previous), -1))
+        if self.visit_memory:
+            latent = latent + context
         if self.gru is not None:
-            latent = self.gru(latent, hidden)
-        return self.actor(latent).split(HEAD_SIZES, -1), self.critic(latent).squeeze(-1), latent
+            latent = self.gru(latent, hidden[:, :96])
+        state = torch.cat((latent, history), -1) if self.visit_memory else latent
+        return self.actor(latent).split(HEAD_SIZES, -1), self.critic(latent).squeeze(-1), state
 
     def forward(self, observations, previous, hidden):
         return self.step_encoded(self.encode(observations), previous, hidden)

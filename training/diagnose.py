@@ -33,6 +33,29 @@ def geometry_summary(env, trajectory):
                 doors_visited=len(visited & doors))
 
 
+def revisit_context(trajectory, initial_cell=None, window=32):
+    """Describe revisits without treating every return as wasted movement."""
+    last = tuple(initial_cell) if initial_cell is not None else None
+    previous = None
+    seen = {last} if last is not None else set()
+    revisits, progress = [], []
+    for i, row in enumerate(trajectory):
+        cell = tuple(row[12:14]) if len(row) >= 14 else (int(row[1] // 64), int(row[2] // 64))
+        if row[9] or (len(row) >= 12 and row[11]) or cell not in seen:
+            progress.append(i)
+        if cell != last:
+            if cell in seen and i + window < len(trajectory):
+                revisits.append((i, cell == previous))
+            seen.add(cell)
+            previous, last = last, cell
+    meaningful = sum(any(start <= step <= start + window for step in progress)
+                     for start, _ in revisits)
+    longest = max(np.diff([-1, *progress, len(trajectory)])) - 1
+    return dict(eligible_revisits=len(revisits), immediate_returns=sum(flag for _, flag in revisits),
+                progress_within_window=meaningful, no_progress_within_window=len(revisits) - meaningful,
+                longest_no_progress=int(longest), horizon=window)
+
+
 @torch.inference_mode()
 def trace(policy, temperature, spec, seed, ticks):
     wad, _, level = spec.partition("#")
@@ -48,14 +71,19 @@ def trace(policy, temperature, spec, seed, ticks):
         buttons = np.zeros(9, dtype=np.int8)
         head_mass = np.zeros(9)
         finish, last_cell = False, episode.cell(initial)
+        initial_cell = last_cell
+        latency, pending_use = [], []
+        last_door = False
         while not finish:
             before = episode.before
             prev_use = buttons[7]
+            tick = time.perf_counter()
             logits, _, hidden = policy(pack([obs], "cpu"), previous, hidden)
-            probabilities = [(head / max(temperature, 1e-5)).softmax(-1)[0].numpy() for head in logits]
-            head_mass += np.concatenate([head[1:] for head in probabilities])
             previous = decode(choose(logits, temperature, generator))
             buttons = previous[0].numpy().astype(np.int8)
+            latency.append((time.perf_counter() - tick) * 1000)
+            probabilities = [(head / max(temperature, 1e-5)).softmax(-1)[0].numpy() for head in logits]
+            head_mass += np.concatenate([head[1:] for head in probabilities])
             entities = obs["visible_entities"]
             enemies = entities["mask"].astype(bool) & np.isin(entities["entity_type"], (1, 2, 3))
             centered = bool(np.any(enemies & (np.abs(entities["features"][:, 1]) < .17)))
@@ -64,9 +92,14 @@ def trace(policy, temperature, spec, seed, ticks):
             door = bool(np.any(np.isin(rays["hit_type"][facing], (2, 3))
                                & (rays["distance"][facing] * RAY_RANGE < 72)))
             edge = bool(buttons[7] and not prev_use)
+            index = len(trajectory)
+            if edge and door:
+                pending_use.append(index)
+            pending_use = [attempt for attempt in pending_use if index - attempt <= 24]
             counts.update(button for button, down in zip(BUTTONS, buttons) if down)
             counts.update({k: int(v) for k, v in dict(
                 use_edges=edge, near_door=door, near_door_use=edge and door,
+                door_approaches=door and not last_door,
                 use_without_door=edge and not door, enemy_visible=bool(enemies.any()),
                 enemy_centered=centered, attack_with_enemy=buttons[6] and enemies.any(),
                 attack_centered=buttons[6] and centered,
@@ -74,6 +107,7 @@ def trace(policy, temperature, spec, seed, ticks):
                 combat_move=buttons[:4].any() and enemies.any(),
                 turn_without_move=buttons[4:6].any() and not buttons[:4].any(),
             ).items()})
+            last_door = door
             obs, _, term, trunc, _ = env.step(buttons)
             state = env.privileged_state()
             cell = episode.cell(state)
@@ -86,11 +120,16 @@ def trace(policy, temperature, spec, seed, ticks):
             counts["ammo_spent_without_enemy"] += int(ammo) * int(not enemies.any())
             doors_before = len(episode.doors)
             episode.step(state, obs, buttons, RewardConfig(), 0)
+            opened = len(episode.doors) - doors_before
+            if opened and pending_use:
+                counts["door_use_successes"] += 1
+                pending_use.clear()
             trajectory.append([
                 state["tic"], round(state["x"], 1), round(state["y"], 1),
                 round(state["angle"], 1), "".join(map(str, buttons)), int(door),
                 int(enemies.any()), state["kills"] - before["kills"], int(ammo),
-                len(episode.doors) - doors_before, int(state["damage_taken"] - before["damage_taken"]),
+                opened, int(state["damage_taken"] - before["damage_taken"]),
+                int((state["keys"] > before["keys"]).any() or state["exit_reached"]), *cell,
             ])
             finish = term or trunc
         return dict(
@@ -99,6 +138,9 @@ def trace(policy, temperature, spec, seed, ticks):
             mean_button_probability=dict(zip(BUTTONS, (head_mass / len(trajectory)).tolist())),
             most_visited=[(list(cell), count) for cell, count in visits.most_common(5)],
             geometry=geometry_summary(env, trajectory),
+            revisit=revisit_context(trajectory, initial_cell),
+            mean_ms=float(np.mean(latency)), p95_ms=float(np.percentile(latency, 95)),
+            max_ms=max(latency), initial_cell=initial_cell,
             trajectory=trajectory,
         )
     finally:
@@ -130,7 +172,8 @@ def main():
     args.output.write_text(json.dumps(dict(
         summary=summary, seconds=time.perf_counter() - start, ticks=args.ticks,
         trajectory_columns=["tic", "x", "y", "angle", "buttons", "near_door", "enemy_visible",
-                            "kills_delta", "ammo_spent", "doors_delta", "damage_delta"],
+                            "kills_delta", "ammo_spent", "doors_delta", "damage_delta", "key_or_exit",
+                            "cell_x", "cell_y"],
         episodes=rows,
     ), separators=(",", ":")) + "\n", encoding="utf-8")
     print(json.dumps(summary))

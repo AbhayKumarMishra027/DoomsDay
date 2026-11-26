@@ -83,3 +83,5 @@ These runs show partial transfer. The hidden leaderboard score is unavailable.
 
 See [Freedoom progression experiments](docs/EXPERIMENTS.md) for the trajectory
 diagnosis, diverse map checks and paired checkpoint comparisons.
+The [visit-memory experiment](docs/VISIT-MEMORY.md) adds a targeted exploration
+curriculum and a three-way comparison with both prior checkpoints.

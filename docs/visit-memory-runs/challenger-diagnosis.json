@@ -1,0 +1,57 @@
+{
+  "episodes": [
+    {
+      "map": "MAP01",
+      "seed": 41,
+      "turns": 192,
+      "decisions": 318,
+      "turn_without_move": 10,
+      "eligible_revisits": 29,
+      "immediate_returns": 10,
+      "progress_within_window": 26,
+      "no_progress_within_window": 3,
+      "longest_no_progress": 46,
+      "horizon": 32
+    },
+    {
+      "map": "MAP01",
+      "seed": 97,
+      "turns": 296,
+      "decisions": 525,
+      "turn_without_move": 15,
+      "eligible_revisits": 59,
+      "immediate_returns": 23,
+      "progress_within_window": 39,
+      "no_progress_within_window": 20,
+      "longest_no_progress": 144,
+      "horizon": 32
+    },
+    {
+      "map": "MAP02",
+      "seed": 41,
+      "turns": 130,
+      "decisions": 214,
+      "turn_without_move": 6,
+      "eligible_revisits": 23,
+      "immediate_returns": 11,
+      "progress_within_window": 22,
+      "no_progress_within_window": 1,
+      "longest_no_progress": 41,
+      "horizon": 32
+    },
+    {
+      "map": "MAP02",
+      "seed": 97,
+      "turns": 126,
+      "decisions": 208,
+      "turn_without_move": 5,
+      "eligible_revisits": 14,
+      "immediate_returns": 6,
+      "progress_within_window": 10,
+      "no_progress_within_window": 4,
+      "longest_no_progress": 51,
+      "horizon": 32
+    }
+  ],
+  "seconds": 0.1298779189999948
+}

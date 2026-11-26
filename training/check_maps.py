@@ -119,32 +119,39 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, default=Path("runs/map-check"))
     parser.add_argument("--only", action="append")
+    parser.add_argument("--exploration", action="store_true", help="Check the visit-memory training curriculum")
     args = parser.parse_args()
+    if args.exploration:
+        from training.exploration_maps import plans
+
+        checks = [(f"explore-{tier}-{index}", tier, seed, plan) for tier, index, seed, plan in plans()]
+    else:
+        checks = []
+        for split, base, count in (("train", 10000, 4), ("dev", 20000, 2), ("test", 30000, 2)):
+            for tier in range(1, 6):
+                for index in range(count):
+                    seed = base + 100 * tier + index
+                    checks.append((f"{split}-{tier}-{index}", tier, seed, layout(split, tier, seed, index)))
     passed, failures = 0, []
-    for split, base, count in (("train", 10000, 4), ("dev", 20000, 2), ("test", 30000, 2)):
-        for tier in range(1, 6):
-            for index in range(count):
-                name = f"{split}-{tier}-{index}"
-                if args.only and name not in args.only:
-                    continue
-                seed = base + 100 * tier + index
-                plan = layout(split, tier, seed, index)
-                path = write_map(args.directory / f"{name}.wad", tier, seed, plan)
-                try:
-                    original = make_env(path, render_buffers=False)
-                    try:
-                        obs, _ = original.reset(seed=41)
-                        assert original.observation_space.contains(obs)
-                        if plan["door"]:
-                            assert original.mapinfo.door_sectors
-                    finally:
-                        original.close()
-                    plan["things"] = [thing for thing in plan["things"] if thing[1] not in (3001, 3004, 9)]
-                    clear = write_map(args.directory / f"{name}-mechanics.wad", tier, seed, plan)
-                    mechanical_exit(clear, plan)
-                    passed += 1
-                except Exception as exc:
-                    failures.append((name, str(exc)))
+    for name, tier, seed, plan in checks:
+        if args.only and name not in args.only:
+            continue
+        path = write_map(args.directory / f"{name}.wad", tier, seed, plan)
+        try:
+            original = make_env(path, render_buffers=False)
+            try:
+                obs, _ = original.reset(seed=41)
+                assert original.observation_space.contains(obs)
+                if plan["door"]:
+                    assert original.mapinfo.door_sectors
+            finally:
+                original.close()
+            plan["things"] = [thing for thing in plan["things"] if thing[1] not in (3001, 3004, 9)]
+            clear = write_map(args.directory / f"{name}-mechanics.wad", tier, seed, plan)
+            mechanical_exit(clear, plan)
+            passed += 1
+        except Exception as exc:
+            failures.append((name, str(exc)))
     print(f"{passed}/{passed + len(failures)} layouts passed engine reset and mechanical exit")
     for failure in failures:
         print(*failure)
