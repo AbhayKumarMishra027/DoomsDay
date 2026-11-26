@@ -11,7 +11,7 @@ VISIT_FEATURES = 21
 VISIT_STRIDE = 8
 
 
-def pack(observations, device):
+def pack(observations, device, visual=None):
     fields = (
         ("rays", "distance"), ("rays", "hit_type"),
         ("visible_entities", "features"), ("visible_entities", "entity_type"),
@@ -22,6 +22,12 @@ def pack(observations, device):
         values = [obs[field[0]][field[1]] if len(field) == 2 else obs[field[0]]
                   for obs in observations]
         arrays.append(torch.as_tensor(np.stack(values), device=device))
+    if visual:
+        pixels = np.stack([obs["rgb"][6:102:3, ::3] for obs in observations])
+        if visual == "rgbd":
+            depth = np.stack([obs["depth"][6:102:3, ::3] for obs in observations])
+            pixels = np.concatenate((pixels, depth[..., None]), -1)
+        arrays.append(torch.as_tensor(pixels, device=device))
     return tuple(arrays)
 
 
@@ -49,10 +55,11 @@ def choose(logits, temperature, generator):
 
 
 class SpatialPolicy(nn.Module):
-    def __init__(self, recurrent=True, visit_memory=False):
+    def __init__(self, recurrent=True, visit_memory=False, visual=None):
         super().__init__()
         self.recurrent = recurrent
         self.visit_memory = visit_memory
+        self.visual = visual
         self.ray_type = nn.Embedding(6, 4)
         self.rays = nn.Sequential(
             nn.Conv1d(5, 16, 5, stride=2, padding=2, padding_mode="circular"),
@@ -69,6 +76,14 @@ class SpatialPolicy(nn.Module):
         self.gru = nn.GRUCell(96, 96) if recurrent else None
         self.actor = nn.Linear(96, sum(HEAD_SIZES))
         self.critic = nn.Linear(96, 1)
+        if visual:
+            if visual not in ("rgb", "rgbd"):
+                raise ValueError("Unknown visual input")
+            self.pixels = nn.Sequential(
+                nn.Conv2d(4 if visual == "rgbd" else 3, 12, 5, stride=2, padding=2), nn.SiLU(),
+                nn.Conv2d(12, 20, 3, stride=2, padding=1), nn.SiLU(),
+                nn.AdaptiveAvgPool2d((4, 7)), nn.Flatten(), nn.Linear(560, 96), nn.LayerNorm(96),
+            )
         if visit_memory:
             self.visit_metric = nn.Parameter(torch.zeros(VISIT_FEATURES))
             self.visit_context = nn.Sequential(nn.Linear(9, 32), nn.SiLU(), nn.Linear(32, 96))
@@ -89,7 +104,7 @@ class SpatialPolicy(nn.Module):
         return torch.fft.rfft(groups, dim=-1).abs()[..., :7].flatten(1) / distance.shape[-1]
 
     def encode(self, observations):
-        distance, hits, features, types, mask, vitals = observations
+        distance, hits, features, types, mask, vitals = observations[:6]
         rays = torch.cat((distance.unsqueeze(-1).sqrt(), self.ray_type(hits.long())), -1)
         spatial = self.rays(rays.transpose(1, 2))
         vitals = self.vitals((vitals / self.vital_scale).clamp(-4, 4))
@@ -104,7 +119,10 @@ class SpatialPolicy(nn.Module):
         entity_summary = (weights * entities).sum(1)
         encoded = torch.cat((spatial, entity_summary, vitals), -1)
         if self.visit_memory:
-            return torch.cat((encoded, self.describe_place(distance, hits)), -1)
+            encoded = torch.cat((encoded, self.describe_place(distance, hits)), -1)
+        if self.visual:
+            pixels = observations[6].permute(0, 3, 1, 2).float() / 255
+            encoded = torch.cat((encoded, self.pixels(pixels)), -1)
         return encoded
 
     def visit(self, descriptor, hidden):
@@ -126,10 +144,14 @@ class SpatialPolicy(nn.Module):
         return context, torch.cat((history.flatten(1), count + 1), -1)
 
     def step_encoded(self, encoded, previous, hidden):
+        if self.visual:
+            encoded, pixel_context = encoded[..., :-96], encoded[..., -96:]
         if self.visit_memory:
             encoded, descriptor = encoded.split((120, VISIT_FEATURES), -1)
             context, history = self.visit(descriptor, hidden)
         latent = self.fuse(torch.cat((encoded, previous), -1))
+        if self.visual:
+            latent = latent + pixel_context
         if self.visit_memory:
             latent = latent + context
         if self.gru is not None:

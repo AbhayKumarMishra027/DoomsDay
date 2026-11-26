@@ -85,3 +85,5 @@ See [Freedoom progression experiments](docs/EXPERIMENTS.md) for the trajectory
 diagnosis, diverse map checks and paired checkpoint comparisons.
 The [visit-memory experiment](docs/VISIT-MEMORY.md) adds a targeted exploration
 curriculum and a three-way comparison with both prior checkpoints.
+The [competition imitation candidate](docs/IMITATION.md) documents measured
+gains from demonstrations, with an [updated project brief](docs/imitation-brief.pdf).

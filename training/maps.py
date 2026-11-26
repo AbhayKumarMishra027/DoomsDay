@@ -48,14 +48,17 @@ def write_map(path, tier, seed, plan=None):
 
     def side(sector, middle):
         nonlocal sides
-        emit("sidedef", sector=sector, texturetop='"BIGDOOR2"', texturebottom='"STARTAN3"',
+        wall = plan.get("wall", "STARTAN3") if plan else "STARTAN3"
+        door_texture = plan.get("door_texture", "BIGDOOR2") if plan else "BIGDOOR2"
+        emit("sidedef", sector=sector, texturetop=f'"{door_texture}"', texturebottom=f'"{wall}"',
              texturemiddle=middle)
         sides += 1
         return sides - 1
 
     for room in rooms:
         emit("sector", heightfloor=0, heightceiling=0 if room == door else 128,
-             texturefloor='"FLOOR0_1"', textureceiling='"CEIL1_1"', lightlevel=192,
+             texturefloor='"FLOOR0_1"', textureceiling='"CEIL1_1"',
+             lightlevel=plan.get("light", 192) if plan else 192,
              **({"id": 7} if room == door and switch else {}))
     for i, (x, y) in enumerate(rooms):
         corners = [(x, y), (x, y + 1), (x + 1, y + 1), (x + 1, y)]
@@ -71,7 +74,13 @@ def write_map(path, tier, seed, plan=None):
                 a, b = b, a
             is_exit = (x, y) == exit_room and j == 2
             is_switch = switch == ((x, y), j)
-            texture = ('"SW1BRCOM"' if plan and (is_exit or is_switch) else '"STARTAN3"') if other is None else '"-"'
+            if other is None:
+                material = plan.get("wall", "STARTAN3") if plan else "STARTAN3"
+                if plan and (is_exit or is_switch):
+                    material = plan.get("switch_texture", "SW1BRCOM")
+                texture = f'"{material}"'
+            else:
+                texture = '"-"'
             line = dict(v1=vertex(a), v2=vertex(b), sidefront=side(i, texture))
             if other is None:
                 line.update(blocking="true")

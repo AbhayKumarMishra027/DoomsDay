@@ -9,6 +9,7 @@ import sys
 import tempfile
 
 from training.maps import ROOT
+from submission.agent import WEIGHTS as DEPLOYED_WEIGHTS
 
 
 def main():
@@ -25,7 +26,7 @@ def main():
             (submission / "weights").mkdir(parents=True)
             for filename in ("agent.py", "policy.py", "requirements.txt"):
                 shutil.copyfile(ROOT / "submission" / filename, submission / filename)
-            shutil.copyfile(checkpoint, submission / "weights" / "best.pt")
+            shutil.copyfile(checkpoint, submission / "weights" / DEPLOYED_WEIGHTS.name)
             result = subprocess.run([sys.executable, str(ROOT / "validate.py"), "--repo", str(repo),
                                      "--device", "cpu"], cwd=ROOT, capture_output=True,
                                     encoding="utf-8", timeout=120, check=False)

@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "runs" / "selection" / "best.pt")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    if args.output.resolve() == WEIGHTS.resolve():
+    if args.output.resolve().is_relative_to(WEIGHTS.parent):
         parser.error("select to a candidate path first; the deployed checkpoint is reserved")
     torch.set_num_threads(1)
     device = torch.device("cpu")

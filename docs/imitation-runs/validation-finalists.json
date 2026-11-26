@@ -1,0 +1,14 @@
+{
+  "blend25": {
+    "returncode": 0,
+    "report": "Validating blend25  (contract 1.0.0-draft)\n\n ! Repository size: not a git repository; measuring all files (excluding .venv)\n \u2713 Repository size (tracked files): 804.6 KB of 1.0 GB\n \u2713 requirements.txt: no extra packages\n \u2713 DoomAgent interface: __init__, reset, act\n \u2713 CPU limit: agent pinned to 1 CPU (core 15), like the evaluation sandbox\n \u2713 Initialization: 3.4s (limit 60s) on device 'cpu'\n \u2713 Episode on 'two_rooms.wad:MAP01': 525 steps, tick cap, agent time 4.1s of 21.0s budget, 5.4s wall-clock\n \u2713 Step latency 'two_rooms.wad:MAP01': first 11 ms, p50 7.4 ms, p99 14.3 ms, max 22 ms\n \u2713 Peak RAM: 245 MB resident (limit 8192 MB, including files written to /tmp)\n\nPASSED with 1 warning(s).\n"
+  },
+  "public-blend25": {
+    "returncode": 0,
+    "report": "Validating public-blend25  (contract 1.0.0-draft)\n\n ! Repository size: not a git repository; measuring all files (excluding .venv)\n \u2713 Repository size (tracked files): 804.6 KB of 1.0 GB\n \u2713 requirements.txt: no extra packages\n \u2713 DoomAgent interface: __init__, reset, act\n \u2713 CPU limit: agent pinned to 1 CPU (core 15), like the evaluation sandbox\n \u2713 Initialization: 2.8s (limit 60s) on device 'cpu'\n \u2713 Episode on 'two_rooms.wad:MAP01': 388 steps, exit reached, agent time 2.7s of 21.0s budget, 3.6s wall-clock\n \u2713 Step latency 'two_rooms.wad:MAP01': first 8 ms, p50 6.8 ms, p99 14.3 ms, max 20 ms\n \u2713 Peak RAM: 245 MB resident (limit 8192 MB, including files written to /tmp)\n\nPASSED with 1 warning(s).\n"
+  },
+  "ppo-final": {
+    "returncode": 0,
+    "report": "Validating ppo-final  (contract 1.0.0-draft)\n\n ! Repository size: not a git repository; measuring all files (excluding .venv)\n \u2713 Repository size (tracked files): 200.7 KB of 1.0 GB\n \u2713 requirements.txt: no extra packages\n \u2713 DoomAgent interface: __init__, reset, act\n \u2713 CPU limit: agent pinned to 1 CPU (core 15), like the evaluation sandbox\n \u2713 Initialization: 3.5s (limit 60s) on device 'cpu'\n \u2713 Episode on 'two_rooms.wad:MAP01': 525 steps, tick cap, agent time 2.1s of 21.0s budget, 3.4s wall-clock\n \u2713 Step latency 'two_rooms.wad:MAP01': first 7 ms, p50 4.0 ms, p99 5.7 ms, max 7 ms\n \u2713 Peak RAM: 243 MB resident (limit 8192 MB, including files written to /tmp)\n\nPASSED with 1 warning(s).\n"
+  }
+}

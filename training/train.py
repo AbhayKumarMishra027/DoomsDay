@@ -9,6 +9,7 @@ import time
 from doom_env import make_env
 import numpy as np
 import torch
+from torch.nn import functional as F
 
 from submission.policy import SpatialPolicy, choose, decode, distribution, pack
 from training.maps import ROOT, scenarios
@@ -36,11 +37,21 @@ def gae(reward, value, next_value, boundary, gamma=.995, lam=.95):
     return advantages
 
 
+def bootstrap_values(values, final, terminated, truncated):
+    shifted = torch.cat((values[1:], final.unsqueeze(0)))
+    # The wrapper repeats the last observation on timeout, without a new state
+    # to advance the recurrent encoder. Approximate its value with V(s_t).
+    return torch.where(truncated, values, shifted).masked_fill(terminated, 0)
+
+
 class RolloutEnv:
-    def __init__(self, maps, rng, reward_config, start_stage=1, ticks=None, combat_mix=0.0):
+    def __init__(self, maps, rng, reward_config, start_stage=1, ticks=None, combat_mix=0.0,
+                 render_buffers=False, public=(), public_mix=0.0):
         self.maps, self.rng, self.level = maps, rng, start_stage
         self.ticks = ticks
         self.combat_mix = combat_mix
+        self.render_buffers = render_buffers
+        self.public, self.public_mix = public, public_mix
         self.reward_config = reward_config
         self.env = None
         self.path = None
@@ -50,13 +61,14 @@ class RolloutEnv:
         tier = self.level if self.rng.random() < .7 else self.rng.randint(1, self.level)
         if self.combat_mix and self.level >= 2 and self.rng.random() < self.combat_mix:
             tier = 2
-        scenario = self.rng.choice(self.maps[tier])
+        public = self.public_mix and self.rng.random() < self.public_mix
+        scenario = self.rng.choice(self.public if public else self.maps[tier])
         path, map_name = (scenario, "MAP01") if isinstance(scenario, Path) else scenario
         if self.path != path or self.map_name != map_name:
             if self.env is not None:
                 self.env.close()
             self.env = make_env(path, map_name, episode_ticks=self.ticks or (700 if tier < 3 else 1400),
-                                render_buffers=False)
+                                render_buffers=self.render_buffers)
             self.path, self.map_name = path, map_name
         self.obs, _ = self.env.reset(seed=self.rng.randrange(2**30))
         sidecar = path.with_suffix(".json")
@@ -73,9 +85,10 @@ class RolloutEnv:
 @torch.inference_mode()
 def evaluate(policy, device, maps, seeds=(41, ), temperature=0.0, selection=False, ticks_override=None):
     rows = []
+    visual = getattr(policy, "visual", None)
     for tier, path, *map_name in maps:
         ticks = ticks_override or ((700 if tier < 3 else 1400) if selection else 2100)
-        env = make_env(path, *(map_name or ["MAP01"]), episode_ticks=ticks, render_buffers=False)
+        env = make_env(path, *(map_name or ["MAP01"]), episode_ticks=ticks, render_buffers=bool(visual))
         try:
             for seed in seeds:
                 obs, _ = env.reset(seed=seed)
@@ -86,7 +99,7 @@ def evaluate(policy, device, maps, seeds=(41, ), temperature=0.0, selection=Fals
                 elapsed = []
                 while True:
                     start = time.perf_counter()
-                    logits, _, hidden = policy(pack([obs], device), previous, hidden)
+                    logits, _, hidden = policy(pack([obs], device, visual), previous, hidden)
                     action = choose(logits, temperature, generator)
                     previous = decode(action)
                     buttons = previous[0].cpu().numpy().astype(np.int8)
@@ -108,20 +121,17 @@ def evaluate(policy, device, maps, seeds=(41, ), temperature=0.0, selection=Fals
 def collect(policy, envs, previous, hidden, steps, device, novelty):
     data = []
     episodes = []
+    visual = getattr(policy, "visual", None)
     for _ in range(steps):
-        obs = pack([env.obs for env in envs], device)
+        obs = pack([env.obs for env in envs], device, visual)
         logits, values, next_hidden = policy(obs, previous, hidden)
         actions, log_probs, _ = distribution(logits)
         next_previous = decode(actions)
         transitions = [env.step(action, novelty)
                        for env, action in zip(envs, next_previous.cpu().numpy().astype(np.int8))]
         rewards, terminated, truncated = [torch.as_tensor(x, device=device) for x in zip(*transitions)]
-        # The wrapper returns the last available observation on timeout.
-        # Use the critic at that observation as the truncation bootstrap.
-        _, bootstrap, _ = policy(pack([env.obs for env in envs], device), next_previous, next_hidden)
         boundary = terminated | truncated
-        data.append((obs, previous, hidden, actions, log_probs, values, rewards,
-                     bootstrap.masked_fill(terminated, 0), boundary))
+        data.append((obs, previous, hidden, actions, log_probs, values, rewards, terminated, truncated))
         for env, (_, term, trunc) in zip(envs, transitions):
             if term or trunc:
                 episodes.append(dict(level=env.level, map=env.path.name, **env.episode.metrics(),
@@ -130,11 +140,15 @@ def collect(policy, envs, previous, hidden, steps, device, novelty):
         previous = next_previous.masked_fill(boundary[:, None], 0)
         hidden = next_hidden.masked_fill(boundary[:, None], 0)
     obs = tuple(torch.stack(column) for column in zip(*(row[0] for row in data)))
-    inputs = tuple(torch.stack(column) for column in zip(*(row[1:] for row in data)))
+    _, final_value, _ = policy(pack([env.obs for env in envs], device, visual), previous, hidden)
+    *inputs, terminated, truncated = (torch.stack(column) for column in zip(*(row[1:] for row in data)))
+    bootstrap = bootstrap_values(inputs[-2], final_value, terminated, truncated)
+    inputs = (*inputs, bootstrap, terminated | truncated)
     return obs, inputs, previous, hidden, episodes
 
 
-def update(policy, optimizer, obs, inputs, seq, epochs, rng, entropy_weight):
+def update(policy, optimizer, obs, inputs, seq, epochs, rng, entropy_weight,
+           imitation=None, imitation_weight=0.0, diagnostics=None):
     previous, hidden, actions, old_log, values, rewards, next_values, boundary = inputs
     advantages = gae(rewards, values, next_values, boundary)
     targets = advantages + values
@@ -142,6 +156,7 @@ def update(policy, optimizer, obs, inputs, seq, epochs, rng, entropy_weight):
     steps, envs = rewards.shape
     chunks = [(t, e) for t in range(0, steps, seq) for e in range(envs)]
     losses = []
+    kl_samples = []
     for _ in range(epochs):
         rng.shuffle(chunks)
         for first in range(0, len(chunks), 16):
@@ -162,17 +177,30 @@ def update(policy, optimizer, obs, inputs, seq, epochs, rng, entropy_weight):
                 log_probs.append(log_prob)
                 new_values.append(value)
                 entropies.append(entropy)
-            ratio = (torch.stack(log_probs) - old_log[t, e]).exp()
+            log_ratio = torch.stack(log_probs) - old_log[t, e]
+            ratio = log_ratio.exp()
             adv = advantages[t, e]
             actor = -torch.minimum(ratio * adv, ratio.clamp(.8, 1.2) * adv).mean()
             critic = .5 * (torch.stack(new_values) - targets[t, e]).square().mean()
             entropy = torch.stack(entropies).mean()
             loss = actor + .5 * critic - entropy_weight * entropy
+            if imitation is not None and imitation_weight:
+                demo_obs, demo_previous, demo_actions = imitation
+                indices = torch.randint(len(demo_actions), (64,), device=rewards.device)
+                logits, _, _ = policy([field[indices] for field in demo_obs],
+                                      demo_previous[indices], policy.initial(64, rewards.device))
+                anchor = sum(F.cross_entropy(head, demo_actions[indices, i])
+                             for i, head in enumerate(logits)) / len(logits)
+                loss = loss + imitation_weight * anchor
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(policy.parameters(), .5)
             optimizer.step()
             losses.append(float(loss.detach()))
+            if diagnostics is not None:
+                kl_samples.append(float((ratio - 1 - log_ratio).detach().mean()))
+    if diagnostics is not None:
+        diagnostics["approx_kl"] = float(np.mean(kl_samples))
     return float(np.mean(losses))
 
 
@@ -195,16 +223,21 @@ def main():
     parser.add_argument("--start-stage", type=int, choices=range(1, 6), default=1)
     parser.add_argument("--episode-ticks", type=int)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
-    parser.add_argument("--maps", choices=("legacy", "diverse", "exploration"), default="legacy")
+    parser.add_argument("--maps", choices=("legacy", "diverse", "exploration", "skills"), default="legacy")
     parser.add_argument("--visit-memory", action="store_true")
+    parser.add_argument("--visual", choices=("rgb", "rgbd"))
+    parser.add_argument("--demo", type=Path, help="Training demonstration NPZ for a decaying BC anchor")
+    parser.add_argument("--imitation-weight", type=float, default=.4)
     parser.add_argument("--combat-mix", type=float, default=0)
+    parser.add_argument("--public-mix", type=float, default=0,
+                        help="Fraction of rollouts started on public training levels MAP05/06/11/12")
     parser.add_argument("--absolute-stage-schedule", action="store_true",
                         help="Replay the original stage/5 advancement schedule")
     parser.add_argument("--run", type=Path, default=ROOT / "runs" / "main")
     parser.add_argument("--weights", type=Path, help="Candidate output (defaults to --run/best.pt)")
     args = parser.parse_args()
     args.weights = args.weights or args.run / "best.pt"
-    if args.weights.resolve() == WEIGHTS.resolve():
+    if args.weights.resolve().is_relative_to(WEIGHTS.parent):
         parser.error("train to a candidate path first; the deployed checkpoint is reserved")
     if min(args.updates, args.steps, args.sequence, args.envs, args.eval_every, args.epochs) < 1 or args.steps % args.sequence:
         parser.error("positive budgets required, and --steps must be divisible by --sequence")
@@ -212,8 +245,10 @@ def main():
     if not 1 <= stop <= args.updates or args.greedy_until < 0:
         parser.error("invalid stop or greedy selection update")
     if ((args.resume and args.init_weights) or (args.episode_ticks is not None and args.episode_ticks < 4)
-            or not 0 <= args.combat_mix <= 1):
+            or not 0 <= args.combat_mix <= 1 or not 0 <= args.public_mix <= 1):
         parser.error("invalid resume or episode budget")
+    if args.demo and (args.visit_memory or not args.feedforward):
+        parser.error("unsequenced demonstration anchors require a feedforward policy")
     overrides = json.loads(args.reward_config.read_text(encoding="utf-8")) if args.reward_config else {}
     reward_config = RewardConfig(**overrides)
     torch.set_num_threads(1)
@@ -223,15 +258,24 @@ def main():
     architecture = dict(recurrent=not args.feedforward)
     if args.visit_memory:
         architecture["visit_memory"] = True
+    if args.visual:
+        architecture["visual"] = args.visual
     policy = SpatialPolicy(**architecture).to(device)
     optimizer = torch.optim.Adam(policy.parameters(), lr=args.learning_rate, eps=1e-5)
+    imitation = None
+    if args.demo:
+        from training.imitation import data as demonstration_data
+
+        fields, previous_demo, actions_demo, _ = demonstration_data(args.demo, args.visual)
+        imitation = ([field.to(device) for field in fields], previous_demo.to(device), actions_demo.to(device))
     last = args.run / "latest.pt"
     args.run.mkdir(parents=True, exist_ok=True)
     best, start, stage = -float("inf"), 0, args.start_stage
     if args.init_weights:
         state = torch.load(args.init_weights, map_location="cpu", weights_only=True)
         source_architecture = state["architecture"]
-        graft = args.visit_memory and source_architecture == {"recurrent": not args.feedforward}
+        graft = args.visit_memory and source_architecture == {k: v for k, v in architecture.items()
+                                                               if k != "visit_memory"}
         if source_architecture != architecture and not graft:
             parser.error("initial checkpoint architecture does not match the run")
         missing, unexpected = policy.load_state_dict(state["model"], strict=not graft)
@@ -255,7 +299,12 @@ def main():
         args={k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
         rewards=asdict(reward_config), device=str(device), architecture=architecture, resumed_from=start,
     ), indent=2), encoding="utf-8")
-    if args.maps in ("diverse", "exploration"):
+    if args.maps == "skills":
+        from training.skills import curriculum as skill_curriculum, scenarios as skill_scenarios
+
+        train_maps = skill_curriculum(args.run / "maps")
+        holdout = [(tier, path) for _, tier, _, path, _ in skill_scenarios("dev", args.run / "maps", 2)]
+    elif args.maps in ("diverse", "exploration"):
         from training.diverse import curriculum, scenarios as diverse_scenarios
 
         if args.maps == "exploration":
@@ -268,9 +317,15 @@ def main():
             train_maps[tier].append(path)
         holdout = list(scenarios("holdout", args.run / "maps"))
     envs = []
+    public = ()
+    if args.public_mix:
+        from doom_env.wrapper import IWAD
+
+        public = tuple((Path(IWAD), f"MAP{index:02}") for index in (5, 6, 11, 12))
     try:
         for _ in range(args.envs):
-            envs.append(RolloutEnv(train_maps, rng, reward_config, stage, args.episode_ticks, args.combat_mix))
+            envs.append(RolloutEnv(train_maps, rng, reward_config, stage, args.episode_ticks, args.combat_mix,
+                                   bool(args.visual), public, args.public_mix))
         previous = torch.zeros(args.envs, 9, device=device)
         hidden = policy.initial(args.envs, device)
         for index in range(start + 1, stop + 1):
@@ -284,14 +339,17 @@ def main():
                 obs, inputs, previous, hidden, episodes = collect(
                     policy, envs, previous, hidden, args.steps, device, novelty
                 )
+            diagnostics = {}
             loss = update(policy, optimizer, obs, inputs, args.sequence, args.epochs, rng,
-                          .028 * (1 - .65 * progress))
+                          .028 * (1 - .65 * progress), imitation, args.imitation_weight * (1 - .85 * progress),
+                          diagnostics)
             report = dict(update=index, decisions=index * args.envs * args.steps,
                           stage=stage, loss=loss, seconds=round(time.perf_counter() - tick, 2),
-                          episodes=episodes)
+                          episodes=episodes, **diagnostics)
             if index == 1 or index % args.eval_every == 0 or index == args.updates:
                 candidates = []
-                temperatures = (0.0,) if index <= args.greedy_until else (0.0, 0.75)
+                temperatures = (0.0,) if index <= args.greedy_until else (
+                    (0.0, 0.35, 0.55) if args.demo else (0.0, 0.75))
                 for temperature in temperatures:
                     proxy, rows = evaluate(policy, device, holdout, temperature=temperature,
                                            selection=True, ticks_override=args.episode_ticks)
@@ -306,7 +364,7 @@ def main():
                 current = [row for row in rows if row["tier"] == stage]
                 scheduled = (stage / 5 if args.absolute_stage_schedule else
                              (stage - args.start_stage + 1) / (6 - args.start_stage))
-                if stage < 5 and (np.mean([row["exit"] for row in current]) >= .5
+                if stage < 5 and ((current and np.mean([row["exit"] for row in current]) >= .5)
                                   or index / args.updates >= scheduled):
                     stage += 1
             save(last, dict(model=policy.state_dict(), architecture=architecture, update=index,

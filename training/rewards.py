@@ -101,7 +101,7 @@ class Episode:
         return dict(
             exit=int(state["exit_reached"]), survival=int(not state["dead"]),
             keys=keys, doors=len(self.doors), unlocks=int(locked), kills=state["kills"],
-            damage=state["damage_taken"], coverage=len(self.cells),
+            damage=state["damage_taken"], coverage=len(self.cells), health=state["health"],
             ticks=state["tic"], reward=sum(self.totals.values()),
             stuck=self.stuck_steps / max(1, self.move_steps),
             proxy=float(100 * state["exit_reached"] + 10 * keys + 4 * len(self.doors)

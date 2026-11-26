@@ -1,0 +1,71 @@
+{
+  "visual": null,
+  "aux": 0.1,
+  "seed": 321,
+  "train_decisions": 13639,
+  "dev_decisions": 1551,
+  "extra_demos": "runs/imitation-v1/public.npz",
+  "init_weights": "runs/imitation-v1/spatial.pt",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2770630279991114,
+      "dev_loss": 0.21404917194293097,
+      "seconds": 6.016364499000019
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.21835668315397244,
+      "dev_loss": 0.2033375329696215,
+      "seconds": 9.328622700000096
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.20243341343425145,
+      "dev_loss": 0.1992074835758943,
+      "seconds": 12.38924221000002
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.19119166687270192,
+      "dev_loss": 0.19656441303399894,
+      "seconds": 16.051780072000042
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.18341508869812867,
+      "dev_loss": 0.19487601518630981,
+      "seconds": 19.696645412000066
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1755282253584015,
+      "dev_loss": 0.19175469015653318,
+      "seconds": 23.919027873999994
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.17137890357837499,
+      "dev_loss": 0.18706222337025863,
+      "seconds": 26.633688822000067
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.16749131770055986,
+      "dev_loss": 0.1849257006095006,
+      "seconds": 29.11140006800008
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.16284888940993872,
+      "dev_loss": 0.19092374581557053,
+      "seconds": 32.247471662000066
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.1580497058474015,
+      "dev_loss": 0.1866154269530223,
+      "seconds": 34.897757705000004
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "selected": "blend25",
+  "all_candidates": {
+    "spatial-055": {
+      "gain": {
+        "completion": 17.803095238095235,
+        "progression": 20.836507936507942,
+        "combat_exploration": 14.73515873015873
+      },
+      "minimum_gain": 14.73515873015873,
+      "public_change": -0.8898562621050138,
+      "eligible": false,
+      "temperature": 0.55
+    },
+    "spatial-035": {
+      "gain": {
+        "completion": -11.808333333333332,
+        "progression": -11.074920634920634,
+        "combat_exploration": -16.94650793650794
+      },
+      "minimum_gain": -16.94650793650794,
+      "public_change": -0.8702412127270609,
+      "eligible": false,
+      "temperature": 0.35
+    },
+    "spatial-greedy": {
+      "gain": {
+        "completion": -22.341666666666665,
+        "progression": -24.940952380952382,
+        "combat_exploration": -29.588809523809527
+      },
+      "minimum_gain": -29.588809523809527,
+      "public_change": -0.9117322777992118,
+      "eligible": false,
+      "temperature": 0.0
+    },
+    "rgb-055": {
+      "gain": {
+        "completion": 15.912619047619042,
+        "progression": 16.807936507936503,
+        "combat_exploration": 11.705396825396818
+      },
+      "minimum_gain": 11.705396825396818,
+      "public_change": -0.7525509164593432,
+      "eligible": false,
+      "temperature": 0.55
+    },
+    "rgb-035": {
+      "gain": {
+        "completion": -2.35404761904762,
+        "progression": -2.099365079365082,
+        "combat_exploration": -7.952777777777779
+      },
+      "minimum_gain": -7.952777777777779,
+      "public_change": -0.8332720802874002,
+      "eligible": false,
+      "temperature": 0.35
+    },
+    "rgb-greedy": {
+      "gain": {
+        "completion": -19.9797619047619,
+        "progression": -22.61714285714286,
+        "combat_exploration": -27.445952380952384
+      },
+      "minimum_gain": -27.445952380952384,
+      "public_change": -0.892117228421259,
+      "eligible": false,
+      "temperature": 0.0
+    },
+    "rgbd-055": {
+      "gain": {
+        "completion": 4.8650000000000055,
+        "progression": 4.093650793650795,
+        "combat_exploration": 0.6815873015872995
+      },
+      "minimum_gain": 0.6815873015872995,
+      "public_change": -0.7035132930144611,
+      "eligible": false,
+      "temperature": 0.55
+    },
+    "rgbd-035": {
+      "gain": {
+        "completion": -0.6778571428571389,
+        "progression": -1.646031746031749,
+        "combat_exploration": -5.9930158730158745
+      },
+      "minimum_gain": -5.9930158730158745,
+      "public_change": -0.723128342392414,
+      "eligible": false,
+      "temperature": 0.35
+    },
+    "rgbd-greedy": {
+      "gain": {
+        "completion": -16.611190476190473,
+        "progression": -17.934285714285714,
+        "combat_exploration": -23.996428571428574
+      },
+      "minimum_gain": -23.996428571428574,
+      "public_change": -0.9215398024881883,
+      "eligible": false,
+      "temperature": 0.0
+    },
+    "blend25": {
+      "gain": {
+        "completion": 19.100714285714286,
+        "progression": 21.52634920634921,
+        "combat_exploration": 19.747698412698412
+      },
+      "minimum_gain": 19.100714285714286,
+      "public_change": 0.057170859639434586,
+      "eligible": true,
+      "temperature": 0.75
+    },
+    "blend50": {
+      "gain": {
+        "completion": 37.484047619047615,
+        "progression": 38.99015873015874,
+        "combat_exploration": 35.95650793650794
+      },
+      "minimum_gain": 35.95650793650794,
+      "public_change": -0.5359591938408894,
+      "eligible": false,
+      "temperature": 0.75
+    },
+    "public-055": {
+      "gain": {
+        "completion": 14.244047619047624,
+        "progression": 16.97904761904762,
+        "combat_exploration": 15.513809523809527
+      },
+      "minimum_gain": 14.244047619047624,
+      "public_change": 0.1690989594274319,
+      "eligible": true,
+      "temperature": 0.55
+    },
+    "public-075": {
+      "gain": {
+        "completion": 29.30309523809525,
+        "progression": 33.16920634920634,
+        "combat_exploration": 28.560793650793656
+      },
+      "minimum_gain": 28.560793650793656,
+      "public_change": -0.5738395543965589,
+      "eligible": false,
+      "temperature": 0.75
+    },
+    "public-blend25": {
+      "gain": {
+        "completion": 62.83619047619047,
+        "progression": 67.18555555555554,
+        "combat_exploration": 64.25944444444445
+      },
+      "minimum_gain": 62.83619047619047,
+      "public_change": -0.2567665460055712,
+      "eligible": false,
+      "temperature": 0.75
+    },
+    "public-blend50": {
+      "gain": {
+        "completion": 18.239285714285717,
+        "progression": 20.962222222222216,
+        "combat_exploration": 15.79492063492063
+      },
+      "minimum_gain": 15.79492063492063,
+      "public_change": -0.9108731946468162,
+      "eligible": false,
+      "temperature": 0.75
+    },
+    "noaux-055": {
+      "gain": {
+        "completion": 2.88214285714286,
+        "progression": 2.9409523809523748,
+        "combat_exploration": -1.1707142857142898
+      },
+      "minimum_gain": -1.1707142857142898,
+      "public_change": -0.8212035892821786,
+      "eligible": false,
+      "temperature": 0.55
+    },
+    "ppo-screen": {
+      "gain": {
+        "completion": 7.603095238095239,
+        "progression": 10.538095238095238,
+        "combat_exploration": 3.9692857142857108
+      },
+      "minimum_gain": 3.9692857142857108,
+      "public_change": -0.9094713114829668,
+      "eligible": false,
+      "temperature": 0.55
+    },
+    "ppo-final": {
+      "gain": {
+        "completion": 27.296428571428567,
+        "progression": 32.10857142857142,
+        "combat_exploration": 26.503333333333323
+      },
+      "minimum_gain": 26.503333333333323,
+      "public_change": -0.4688847929603001,
+      "eligible": false,
+      "temperature": 0.55
+    }
+  }
+}

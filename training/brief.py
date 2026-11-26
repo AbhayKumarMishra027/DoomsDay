@@ -15,10 +15,10 @@ def main():
     parser.add_argument("--benchmark", type=Path, default=Path("docs/benchmark.json"))
     parser.add_argument("--external", type=Path, default=Path("docs/freedoom.json"))
     parser.add_argument("--output", type=Path, default=Path("docs/project-brief.pdf"))
+    parser.add_argument("--tournament", type=Path, nargs=2, metavar=("RELEASE", "CANDIDATE"))
+    parser.add_argument("--policy-description", default="Learned spatial policy")
+    parser.add_argument("--selection-note", default="The candidate and verified release are preserved.")
     args = parser.parse_args()
-    data = json.loads(args.benchmark.read_text(encoding="utf-8"))
-    m = data["summary"]
-    tiers = sorted({row["tier"] for row in data["episodes"]})
     canvas = Canvas(str(args.output), pagesize=A4)
     canvas.setTitle("DoomsDay | Yugaantar DevForge")
     width, height = A4
@@ -50,6 +50,71 @@ def main():
         _, h = paragraph.wrap(width - 88, 400)
         paragraph.drawOn(canvas, 44, y - 12 - h)
         return y - h - 38
+
+    if args.tournament:
+        report_a, report_b = (json.loads(path.read_text(encoding="utf-8")) for path in args.tournament)
+        release = report_a["models"]["release"]
+        nominee = next(iter(report_b["models"].values()))
+        page(1, "DoomsDay", "Training-only skill demonstrations with neural inference")
+        y = text(632, "Why demonstrations",
+                 "Sparse exits made random exploration inefficient. An offline training teacher "
+                 "demonstrates door timing, key detours, return trips, exit switches and combat.")
+        y = text(y, "What the policy sees",
+                 "Evaluation uses the organizer's ego-centric rays, visible entities, vitals and "
+                 "previous buttons. No teacher data, world coordinates or map lookup is used at runtime.")
+        for label, detail in (("Training teacher", "112 successful procedural maps"),
+                              ("Behavior cloning", "8,608 official observation-action pairs"),
+                              ("Candidate architecture", args.policy_description)):
+            canvas.setFillColor(colors.HexColor("#E7F2EF"))
+            canvas.roundRect(44, y - 24, width - 88, 30, 4, fill=1, stroke=0)
+            canvas.setFillColor(ink)
+            canvas.setFont("Helvetica-Bold", 11)
+            canvas.drawString(55, y - 12, label)
+            canvas.setFont("Helvetica", 10)
+            canvas.drawString(182, y - 12, detail)
+            y -= 40
+        y = text(y - 12, "Controlled experiments",
+                 "Telemetry, RGB and RGB plus depth saw identical demonstrations. We also tested "
+                 "imminent-interaction supervision, public-map tutoring, a decaying imitation "
+                 "anchor during PPO, and fixed blends of trained logits.")
+        text(y, "Scoring and validation",
+             "Development nomination uses multiple local scoring profiles and a public-map retention "
+             "check. An independent paired test measures capability under fixed seeds and budgets.")
+        canvas.showPage()
+        page(2, "Measured Results", "Paired skill, gauntlet, and public Freedoom episodes")
+        a, b = release["summary"], nominee["summary"]
+        y = text(632, "Final test",
+                 f"Both policies played {a['episodes']} episodes. This includes new procedural seeds, "
+                 "mixed-skill gauntlets and four public Freedoom maps excluded from training and development.")
+        canvas.setFillColor(accent)
+        canvas.setFont("Helvetica-Bold", 11)
+        for x, title in ((44, "Measure"), (315, "Verified release"), (450, "Nominee")):
+            canvas.drawString(x, y, title)
+        for label, before, after in (
+            ("All exits", round(a["exit"] * a["episodes"]), round(b["exit"] * b["episodes"])),
+            ("All survivals", round(a["survival"] * a["episodes"]), round(b["survival"] * b["episodes"])),
+            ("Mean kills", f"{a['kills']:.2f}", f"{b['kills']:.2f}"),
+            ("Completion proxy", f"{a['score']['completion']:.2f}", f"{b['score']['completion']:.2f}"),
+            ("Progression proxy", f"{a['score']['progression']:.2f}", f"{b['score']['progression']:.2f}"),
+        ):
+            y -= 24
+            canvas.setFillColor(ink)
+            canvas.setFont("Helvetica", 11)
+            for x, value in ((44, label), (315, before), (450, after)):
+                canvas.drawString(x, y, str(value))
+        pa, pb = release["tasks"]["public"], nominee["tasks"]["public"]
+        y = text(y - 40, "Public Freedoom transfer",
+                 f"Release and nominee exit rates were {pa['exit']:.0%} and {pb['exit']:.0%}. "
+                 f"Mean kills were {pa['kills']:.2f} and {pb['kills']:.2f}.")
+        y = text(y, "Release decision", args.selection_note)
+        text(y, "Scope of evidence",
+             "Proxy coefficients are sensitivity assumptions. Hidden-map performance has not been observed.")
+        canvas.save()
+        return
+
+    data = json.loads(args.benchmark.read_text(encoding="utf-8"))
+    m = data["summary"]
+    tiers = sorted({row["tier"] for row in data["episodes"]})
 
     page(1, "DoomsDay", "A spatial-recurrent neural agent for partially observable DOOM")
     y = text(632, "Problem and approach",

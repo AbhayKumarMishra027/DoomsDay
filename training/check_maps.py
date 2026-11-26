@@ -27,9 +27,9 @@ def route(start, goal, rooms):
     return reversed(result)
 
 
-def mechanical_exit(path, plan):
-    env = make_env(path, episode_ticks=4200, render_buffers=False)
-    env.reset(seed=41)
+def mechanical_exit(path, plan, record=None, combat=False, seed=41):
+    env = make_env(path, episode_ticks=4200, render_buffers=record is not None)
+    obs, _ = env.reset(seed=seed)
     state = env.privileged_state()
     width, height = plan["width"], plan["height"]
     mirror, rotation = plan["frame"]
@@ -43,16 +43,36 @@ def mechanical_exit(path, plan):
     def center(room):
         return world((room[0] + .5) * width, (room[1] + .5) * height)
 
-    def step(button=None):
-        nonlocal state
+    def step(button=None, phase=0):
+        nonlocal state, obs
         action = np.zeros(9, dtype=np.int8)
         if button is not None:
             action[button] = 1
-        _, _, _, _, _ = env.step(action)
+        if record is not None:
+            record(obs, action, phase)
+        obs, _, _, _, _ = env.step(action)
         state = env.privileged_state()
+        if state["dead"] or state["timeout"]:
+            raise RuntimeError("Teacher did not survive or exceeded the tic budget")
+
+    def fight():
+        if not combat:
+            return False
+        entities = obs["visible_entities"]
+        enemies = np.flatnonzero(entities["mask"] & np.isin(entities["entity_type"], (1, 2, 3)))
+        if not len(enemies):
+            return False
+        distance, bearing = entities["features"][enemies[0], :2]
+        if distance > .7 or obs["vitals"][3] <= 0:
+            return False
+        button = (4 if bearing > 0 else 5) if abs(bearing) > .18 else 6
+        step(button, phase=3)
+        return True
 
     def steer(target, arrive=True, radius=19):
-        for _ in range(110):
+        for _ in range(240 if combat else 110):
+            if fight():
+                continue
             x, y = target[0] - state["x"], target[1] - state["y"]
             distance = math.hypot(x, y)
             error = (math.degrees(math.atan2(y, x)) - state["angle"] + 180) % 360 - 180
@@ -74,11 +94,11 @@ def mechanical_exit(path, plan):
             for _ in range(3):
                 step()
             steer(wall, arrive=False)
-            step(7)
+            step(7, phase=1 if wait else 2)
             if state["exit_reached"]:
                 return
             for _ in range(wait):
-                step()
+                step(phase=1)
             if wait:
                 door_idx = plan["rooms"].index(plan["door"])
                 if state["sector_ceiling"][door_idx] - state["sector_floor"][door_idx] >= 56:
@@ -111,6 +131,7 @@ def mechanical_exit(path, plan):
         visit(goal, all_rooms)
         use_wall(goal, 2)
         assert state["exit_reached"], "Could not activate the exit"
+        return state
     finally:
         env.close()
 

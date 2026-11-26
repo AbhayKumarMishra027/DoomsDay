@@ -1,0 +1,1335 @@
+{
+  "seconds": 17.313831516999997,
+  "episodes": [
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-00.wad",
+      "success": true,
+      "decisions": 63,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-01.wad",
+      "success": true,
+      "decisions": 78,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-02.wad",
+      "success": true,
+      "decisions": 50,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-03.wad",
+      "success": true,
+      "decisions": 78,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-04.wad",
+      "success": true,
+      "decisions": 39,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-05.wad",
+      "success": true,
+      "decisions": 54,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-06.wad",
+      "success": true,
+      "decisions": 45,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-07.wad",
+      "success": true,
+      "decisions": 50,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-08.wad",
+      "success": true,
+      "decisions": 54,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-09.wad",
+      "success": true,
+      "decisions": 54,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-10.wad",
+      "success": true,
+      "decisions": 51,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-11.wad",
+      "success": true,
+      "decisions": 39,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-12.wad",
+      "success": true,
+      "decisions": 85,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-13.wad",
+      "success": true,
+      "decisions": 57,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-14.wad",
+      "success": true,
+      "decisions": 57,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "escape",
+      "map": "skill-train-escape-15.wad",
+      "success": true,
+      "decisions": 45,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-00.wad",
+      "success": true,
+      "decisions": 68,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-01.wad",
+      "success": true,
+      "decisions": 52,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-02.wad",
+      "success": true,
+      "decisions": 45,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-03.wad",
+      "success": true,
+      "decisions": 22,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-04.wad",
+      "success": true,
+      "decisions": 39,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-05.wad",
+      "success": true,
+      "decisions": 55,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-06.wad",
+      "success": true,
+      "decisions": 25,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-07.wad",
+      "success": true,
+      "decisions": 54,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-08.wad",
+      "success": true,
+      "decisions": 46,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-09.wad",
+      "success": true,
+      "decisions": 25,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-10.wad",
+      "success": true,
+      "decisions": 25,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-11.wad",
+      "success": true,
+      "decisions": 22,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-12.wad",
+      "success": true,
+      "decisions": 83,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-13.wad",
+      "success": true,
+      "decisions": 68,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-14.wad",
+      "success": true,
+      "decisions": 60,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "corridor",
+      "map": "skill-train-corridor-15.wad",
+      "success": true,
+      "decisions": 72,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-00.wad",
+      "success": true,
+      "decisions": 87,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-01.wad",
+      "success": true,
+      "decisions": 55,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-02.wad",
+      "success": true,
+      "decisions": 70,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-03.wad",
+      "success": true,
+      "decisions": 75,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-04.wad",
+      "success": true,
+      "decisions": 60,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-05.wad",
+      "success": true,
+      "decisions": 58,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-06.wad",
+      "success": true,
+      "decisions": 47,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-07.wad",
+      "success": true,
+      "decisions": 70,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-08.wad",
+      "success": true,
+      "decisions": 64,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-09.wad",
+      "success": true,
+      "decisions": 52,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-10.wad",
+      "success": true,
+      "decisions": 67,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-11.wad",
+      "success": true,
+      "decisions": 65,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-12.wad",
+      "success": true,
+      "decisions": 71,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-13.wad",
+      "success": true,
+      "decisions": 73,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-14.wad",
+      "success": true,
+      "decisions": 78,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "rooms",
+      "map": "skill-train-rooms-15.wad",
+      "success": true,
+      "decisions": 77,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-00.wad",
+      "success": true,
+      "decisions": 91,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-01.wad",
+      "success": true,
+      "decisions": 69,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-02.wad",
+      "success": true,
+      "decisions": 41,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-03.wad",
+      "success": true,
+      "decisions": 73,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-04.wad",
+      "success": true,
+      "decisions": 72,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-05.wad",
+      "success": true,
+      "decisions": 59,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-06.wad",
+      "success": true,
+      "decisions": 61,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-07.wad",
+      "success": true,
+      "decisions": 52,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-08.wad",
+      "success": true,
+      "decisions": 59,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-09.wad",
+      "success": true,
+      "decisions": 135,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-10.wad",
+      "success": true,
+      "decisions": 69,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-11.wad",
+      "success": true,
+      "decisions": 62,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-12.wad",
+      "success": true,
+      "decisions": 60,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-13.wad",
+      "success": true,
+      "decisions": 71,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-14.wad",
+      "success": true,
+      "decisions": 62,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "map": "skill-train-door-15.wad",
+      "success": true,
+      "decisions": 62,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-00.wad",
+      "success": true,
+      "decisions": 109,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-01.wad",
+      "success": true,
+      "decisions": 156,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-02.wad",
+      "success": true,
+      "decisions": 109,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-03.wad",
+      "success": true,
+      "decisions": 167,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-04.wad",
+      "success": true,
+      "decisions": 122,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-05.wad",
+      "success": true,
+      "decisions": 84,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-06.wad",
+      "success": true,
+      "decisions": 123,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-07.wad",
+      "success": true,
+      "decisions": 98,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-08.wad",
+      "success": true,
+      "decisions": 85,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-09.wad",
+      "success": true,
+      "decisions": 113,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-10.wad",
+      "success": true,
+      "decisions": 94,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-11.wad",
+      "success": true,
+      "decisions": 114,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-12.wad",
+      "success": true,
+      "decisions": 126,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-13.wad",
+      "success": true,
+      "decisions": 94,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-14.wad",
+      "success": true,
+      "decisions": 115,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "key",
+      "map": "skill-train-key-15.wad",
+      "success": true,
+      "decisions": 127,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-00.wad",
+      "success": true,
+      "decisions": 110,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-01.wad",
+      "success": true,
+      "decisions": 132,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-02.wad",
+      "success": true,
+      "decisions": 133,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-03.wad",
+      "success": true,
+      "decisions": 116,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-04.wad",
+      "success": true,
+      "decisions": 118,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-05.wad",
+      "success": true,
+      "decisions": 117,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-06.wad",
+      "success": true,
+      "decisions": 103,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-07.wad",
+      "success": true,
+      "decisions": 169,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-08.wad",
+      "success": true,
+      "decisions": 112,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-09.wad",
+      "success": true,
+      "decisions": 157,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-10.wad",
+      "success": true,
+      "decisions": 133,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-11.wad",
+      "success": true,
+      "decisions": 107,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-12.wad",
+      "success": true,
+      "decisions": 138,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-13.wad",
+      "success": true,
+      "decisions": 134,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-14.wad",
+      "success": true,
+      "decisions": 103,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "switch",
+      "map": "skill-train-switch-15.wad",
+      "success": true,
+      "decisions": 102,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-00.wad",
+      "success": true,
+      "decisions": 45,
+      "kills": 1,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-01.wad",
+      "success": true,
+      "decisions": 81,
+      "kills": 1,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-02.wad",
+      "success": true,
+      "decisions": 47,
+      "kills": 2,
+      "damage": 21.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-03.wad",
+      "success": true,
+      "decisions": 29,
+      "kills": 1,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-04.wad",
+      "success": true,
+      "decisions": 56,
+      "kills": 1,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-05.wad",
+      "success": true,
+      "decisions": 78,
+      "kills": 2,
+      "damage": 27.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-06.wad",
+      "success": true,
+      "decisions": 72,
+      "kills": 1,
+      "damage": 6.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-07.wad",
+      "success": true,
+      "decisions": 26,
+      "kills": 1,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-08.wad",
+      "success": true,
+      "decisions": 62,
+      "kills": 2,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-09.wad",
+      "success": true,
+      "decisions": 50,
+      "kills": 1,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-10.wad",
+      "success": true,
+      "decisions": 42,
+      "kills": 1,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-11.wad",
+      "success": true,
+      "decisions": 105,
+      "kills": 2,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-12.wad",
+      "success": true,
+      "decisions": 33,
+      "kills": 1,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-13.wad",
+      "success": true,
+      "decisions": 104,
+      "kills": 1,
+      "damage": 9.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-14.wad",
+      "success": true,
+      "decisions": 83,
+      "kills": 2,
+      "damage": 27.0,
+      "keys": 0
+    },
+    {
+      "split": "train",
+      "task": "combat",
+      "map": "skill-train-combat-15.wad",
+      "success": true,
+      "decisions": 48,
+      "kills": 1,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "escape",
+      "map": "skill-dev-escape-00.wad",
+      "success": true,
+      "decisions": 51,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "escape",
+      "map": "skill-dev-escape-01.wad",
+      "success": true,
+      "decisions": 100,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "escape",
+      "map": "skill-dev-escape-02.wad",
+      "success": true,
+      "decisions": 54,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "corridor",
+      "map": "skill-dev-corridor-00.wad",
+      "success": true,
+      "decisions": 46,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "corridor",
+      "map": "skill-dev-corridor-01.wad",
+      "success": true,
+      "decisions": 55,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "corridor",
+      "map": "skill-dev-corridor-02.wad",
+      "success": true,
+      "decisions": 52,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "rooms",
+      "map": "skill-dev-rooms-00.wad",
+      "success": true,
+      "decisions": 73,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "rooms",
+      "map": "skill-dev-rooms-01.wad",
+      "success": true,
+      "decisions": 51,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "rooms",
+      "map": "skill-dev-rooms-02.wad",
+      "success": true,
+      "decisions": 69,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "door",
+      "map": "skill-dev-door-00.wad",
+      "success": true,
+      "decisions": 65,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "door",
+      "map": "skill-dev-door-01.wad",
+      "success": true,
+      "decisions": 61,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "door",
+      "map": "skill-dev-door-02.wad",
+      "success": true,
+      "decisions": 44,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "key",
+      "map": "skill-dev-key-00.wad",
+      "success": true,
+      "decisions": 130,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "dev",
+      "task": "key",
+      "map": "skill-dev-key-01.wad",
+      "success": true,
+      "decisions": 119,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "dev",
+      "task": "key",
+      "map": "skill-dev-key-02.wad",
+      "success": true,
+      "decisions": 100,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 1
+    },
+    {
+      "split": "dev",
+      "task": "switch",
+      "map": "skill-dev-switch-00.wad",
+      "success": true,
+      "decisions": 100,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "switch",
+      "map": "skill-dev-switch-01.wad",
+      "success": true,
+      "decisions": 103,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "switch",
+      "map": "skill-dev-switch-02.wad",
+      "success": true,
+      "decisions": 126,
+      "kills": 0,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "combat",
+      "map": "skill-dev-combat-00.wad",
+      "success": true,
+      "decisions": 30,
+      "kills": 1,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "combat",
+      "map": "skill-dev-combat-01.wad",
+      "success": true,
+      "decisions": 56,
+      "kills": 1,
+      "damage": 0.0,
+      "keys": 0
+    },
+    {
+      "split": "dev",
+      "task": "combat",
+      "map": "skill-dev-combat-02.wad",
+      "success": true,
+      "decisions": 66,
+      "kills": 2,
+      "damage": 0.0,
+      "keys": 0
+    }
+  ]
+}

@@ -59,7 +59,8 @@ def revisit_context(trajectory, initial_cell=None, window=32):
 @torch.inference_mode()
 def trace(policy, temperature, spec, seed, ticks):
     wad, _, level = spec.partition("#")
-    env = make_env(wad, level or "MAP01", episode_ticks=ticks, render_buffers=False)
+    visual = getattr(policy, "visual", None)
+    env = make_env(wad, level or "MAP01", episode_ticks=ticks, render_buffers=bool(visual))
     try:
         obs, _ = env.reset(seed=seed)
         initial = env.privileged_state()
@@ -78,7 +79,7 @@ def trace(policy, temperature, spec, seed, ticks):
             before = episode.before
             prev_use = buttons[7]
             tick = time.perf_counter()
-            logits, _, hidden = policy(pack([obs], "cpu"), previous, hidden)
+            logits, _, hidden = policy(pack([obs], "cpu", visual), previous, hidden)
             previous = decode(choose(logits, temperature, generator))
             buttons = previous[0].numpy().astype(np.int8)
             latency.append((time.perf_counter() - tick) * 1000)

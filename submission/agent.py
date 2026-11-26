@@ -28,8 +28,7 @@ class DoomAgent:
 
     @torch.inference_mode()
     def act(self, observation):
-        logits, _, self.hidden = self.policy(
-            pack([observation], self.device), self.previous, self.hidden
-        )
+        inputs = pack([observation], self.device, getattr(self.policy, "visual", None))
+        logits, _, self.hidden = self.policy(inputs, self.previous, self.hidden)
         self.previous = decode(choose(logits, self.temperature, self.generator))
         return self.previous[0].cpu().numpy().astype(np.int8)
