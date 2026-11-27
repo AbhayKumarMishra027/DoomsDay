@@ -1,8 +1,9 @@
 # DoomsDay
 
-This submission branch activates the validated 25% spatial imitation blend.
-The original release remains at `submission/weights/best.pt` and on public
-`main`. The [paired final results](docs/IMITATION.md) cover 44 episodes.
+This candidate branch activates the existing Final DAgger checkpoint.
+The deployed imitation-v1 and earlier release weights remain available.
+The [competition decision](docs/COMPETITION-DECISION.md) separates the
+post-hoc deployment recommendation from the unchanged frozen research result.
 
 DoomsDay is a neural ViZDoom agent for Yugaantar DevForge Track 1. It combines a circular
 ray encoder, masked entity attention, and a 96-unit GRU. It learns from game interaction
