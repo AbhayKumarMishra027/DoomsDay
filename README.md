@@ -4,6 +4,8 @@ This candidate branch activates the existing Final DAgger checkpoint.
 The deployed imitation-v1 and earlier release weights remain available.
 The [competition decision](docs/COMPETITION-DECISION.md) separates the
 post-hoc deployment recommendation from the unchanged frozen research result.
+The [two-page candidate brief](docs/competition-brief.pdf) summarizes the
+architecture, training and measured results.
 
 DoomsDay is a neural ViZDoom agent for Yugaantar DevForge Track 1. It combines a circular
 ray encoder, masked entity attention, and a 96-unit GRU. It learns from game interaction
