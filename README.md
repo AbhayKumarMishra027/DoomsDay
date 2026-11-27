@@ -7,9 +7,10 @@ post-hoc deployment recommendation from the unchanged frozen research result.
 The [two-page candidate brief](docs/competition-brief.pdf) summarizes the
 architecture, training and measured results.
 
-DoomsDay is a neural ViZDoom agent for Yugaantar DevForge Track 1. It combines a circular
-ray encoder, masked entity attention, and a 96-unit GRU. It learns from game interaction
-using custom PPO and deploys an observation-only policy with a nine-button output.
+DoomsDay is a neural ViZDoom agent for Yugaantar DevForge Track 1. Final DAgger uses
+a circular ray encoder, masked entity attention, vitals and previous buttons in a
+feedforward policy. It learns from original demonstrations and corrective labels on
+learner rollouts, and uses only official observations for its nine-button output.
 
 ## Run
 
@@ -73,13 +74,13 @@ The organizer's hidden weights and maps are unavailable.
 - `docs/project-brief.pdf` and `docs/benchmark.json` contain the submission brief and measured benchmark.
 - `docs/selection.json` and `docs/training-runs/` contain checkpoint comparisons and training logs.
 
-The policy consumes local spatial telemetry. The GRU summarizes preceding observations and
-button presses. Its state is zeroed before each map. It has no explicit world map, navigation
-script, or engine access. Training uses vanilla engine dynamics with custom maps.
+The active checkpoint consumes local spatial telemetry without an explicit world map,
+navigation script, or engine access. Earlier archived checkpoints also tested recurrent
+memory. Training uses vanilla engine dynamics with custom maps.
 
-## Measured Results
+## Historical PPO Results
 
-Three runs each collected 46,080 decisions. The submission blends 25% recurrent logits
+Three runs each collected 46,080 decisions. The early PPO release blended 25% recurrent logits
 with 75% feedforward logits. It was the strongest recurrent candidate on the development
 proxy (35.56), below the feedforward-only control (37.88).
 
